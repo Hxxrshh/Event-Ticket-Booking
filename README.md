@@ -24,7 +24,6 @@ A full-stack event ticket booking system built test-first. Users register, brows
 7. [Testing & test report](#testing--test-report)
 8. [CI/CD](#cicd)
 9. [Design decisions](#design-decisions)
-10. [My AI Usage](#my-ai-usage)
 
 ---
 
@@ -246,24 +245,3 @@ Test and coverage reports are uploaded as build artifacts. Dependabot proposes g
 - **Injected `Clock`**: time-dependent rules are tested deterministically with a `FixedClock`.
 - **Same-origin API** (Vite proxy in development, nginx in Docker): no CORS in the browser and no API URL baked into the image.
 - **Deleting an event removes its bookings** (`ON DELETE CASCADE`). A production system would more likely soft-delete or block deletion when there are confirmed bookings; for this kata the admin's intent to delete was taken literally.
-
-## My AI Usage
-
-### Tools used
-
-- **Claude Code** (Anthropic's agentic coding CLI, running the Claude Opus 5.5 model) was used for the whole project, from reading the brief to the final README.
-
-Every AI-assisted commit carries a `Co-authored-by: Claude (AI assistant) …` trailer, and the complete, unedited chat history is in [`prompts/`](prompts/).
-
-### How it was used
-
-- **Requirements to plan:** Claude read the assessment PDF and proposed a stack and plan. I chose Express + TypeScript + SQLite and asked for the project to be set up as a DevOps engineer would (Docker, CI, quality gates).
-- **Test-first development:** for each backend feature (auth, events CRUD, search, bookings, cancellation) Claude wrote the failing tests first. These were committed as `test:`, and the implementation followed as `feat:` once they passed. Claude also proposed the refactor to a guarded atomic seat update.
-- **Implementation:** Claude generated the layered backend (services, repositories, Zod schemas, middleware), the React/Tailwind frontend and its tests.
-- **DevOps:** Dockerfiles, docker-compose, the nginx config, the GitHub Actions pipeline and Dependabot config were written by Claude. Claude also checked the CI results on GitHub.
-- **Verification:** Claude ran the test suites, type-checks, lint and production builds after every step. It also smoke-tested the built server and drove a headless browser through the real app to take the screenshots above.
-- **Environment setup:** Claude installed Node.js and Git and configured the repository. Repository creation and the GitHub sign-in were done by hand.
-
-### Reflection
-
-> _To be written by the author in their own words: how AI changed the workflow, what worked well, what needed correcting, and what you would do differently._
