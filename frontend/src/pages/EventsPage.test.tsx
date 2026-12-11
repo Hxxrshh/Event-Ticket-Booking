@@ -81,6 +81,6 @@ describe('EventsPage', () => {
     vi.mocked(api.events.list).mockResolvedValue([]);
     renderWithProviders(<EventsPage />, { user: regularUser });
 
-    expect(await screen.findByText(/no events found/i)).toBeInTheDocument();
+    expect(await screen.findByText(/no events match/i)).toBeInTheDocument();
   });
 });

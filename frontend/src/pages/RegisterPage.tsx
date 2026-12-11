@@ -52,9 +52,9 @@ export function RegisterPage() {
         <Button type="submit" loading={busy} className="w-full">
           Create account
         </Button>
-        <p className="text-center text-sm text-slate-400">
+        <p className="text-center text-ink-soft">
           Already have an account?{' '}
-          <Link to="/login" className="font-medium text-fuchsia-300 hover:text-fuchsia-200">
+          <Link to="/login" className="font-semibold text-ink underline decoration-marigold decoration-2 underline-offset-4 hover:decoration-ink">
             Sign in
           </Link>
         </p>

@@ -7,7 +7,7 @@ Generated on 2026-12-11 with Vitest 5.1.2 on Node.js 26.15. The same suites run 
 | Suite | Test files | Tests | Result | Statements | Branches | Functions | Lines |
 | --- | ---: | ---: | --- | ---: | ---: | ---: | ---: |
 | Backend (API) | 8 | 104 | ✅ all passed | 98.15 % | 94.63 % | 100 % | 99.71 % |
-| Frontend (SPA) | 11 | 52 | ✅ all passed | 90.43 % | 85.00 % | 85.96 % | 91.54 % |
+| Frontend (SPA) | 11 | 51 | ✅ all passed | 89.79 % | 82.96 % | 85.63 % | 91.53 % |
 | **Total** | **19** | **156** | ✅ **all passed** | | | | |
 
 Coverage thresholds are enforced, so the build fails if coverage drops:

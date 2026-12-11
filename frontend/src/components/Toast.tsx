@@ -19,7 +19,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   const notify = useCallback((message: string, kind: ToastKind = 'success') => {
     const id = Date.now() + Math.random();
     setToasts((all) => [...all, { id, kind, message }]);
-    setTimeout(() => setToasts((all) => all.filter((t) => t.id !== id)), 4000);
+    setTimeout(() => setToasts((all) => all.filter((t) => t.id !== id)), 4500);
   }, []);
 
   const value = useMemo(() => ({ notify }), [notify]);
@@ -27,20 +27,16 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   return (
     <ToastContext.Provider value={value}>
       {children}
-      <div aria-live="polite" className="pointer-events-none fixed bottom-4 right-4 z-[60] flex w-[min(92vw,24rem)] flex-col gap-2">
+      <div aria-live="polite" className="pointer-events-none fixed bottom-4 left-1/2 z-[60] flex w-[min(92vw,28rem)] -translate-x-1/2 flex-col gap-2">
         {toasts.map((toast) => (
           <div
             key={toast.id}
-            className={`pointer-events-auto flex items-start gap-3 rounded-2xl border px-4 py-3 text-sm shadow-2xl backdrop-blur ${
-              toast.kind === 'success'
-                ? 'border-emerald-400/30 bg-emerald-950/90 text-emerald-100'
-                : 'border-rose-400/30 bg-rose-950/90 text-rose-100'
-            }`}
+            className="pointer-events-auto flex items-start gap-3 rounded-md bg-ink px-4 py-3 text-[0.95rem] text-white shadow-lg"
           >
             {toast.kind === 'success' ? (
-              <CircleCheck className="mt-0.5 size-4 shrink-0" aria-hidden />
+              <CircleCheck className="mt-0.5 size-5 shrink-0 text-marigold" aria-hidden />
             ) : (
-              <CircleAlert className="mt-0.5 size-4 shrink-0" aria-hidden />
+              <CircleAlert className="mt-0.5 size-5 shrink-0 text-[#ff8a9a]" aria-hidden />
             )}
             <span>{toast.message}</span>
           </div>

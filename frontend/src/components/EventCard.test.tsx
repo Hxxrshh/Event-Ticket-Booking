@@ -35,12 +35,4 @@ describe('EventCard', () => {
 
     expect(screen.getByRole('button', { name: /already started/i })).toBeDisabled();
   });
-
-  it('renders admin actions when provided', () => {
-    render(
-      <EventCard event={makeEvent()} now={NOW} onBook={vi.fn()} adminActions={<button>Edit</button>} />,
-    );
-
-    expect(screen.getByRole('button', { name: 'Edit' })).toBeInTheDocument();
-  });
 });

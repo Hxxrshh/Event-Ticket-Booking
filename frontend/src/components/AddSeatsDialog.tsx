@@ -32,8 +32,8 @@ export function AddSeatsDialog({
   return (
     <Modal title={`Add seats to ${event.name}`} onClose={onClose}>
       <form onSubmit={submit} className="space-y-4" noValidate>
-        <p className="text-sm text-slate-400">
-          Currently <strong className="text-white">{event.seatsAvailable}</strong> seats available.
+        <p className="text-ink-soft">
+          Currently <strong className="text-ink">{event.seatsAvailable}</strong> seats available.
         </p>
         <Field label="Seats to add">
           {(id) => (
@@ -41,7 +41,7 @@ export function AddSeatsDialog({
           )}
         </Field>
         <ErrorMessage message={error} />
-        <div className="flex justify-end gap-3">
+        <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
           <Button type="button" variant="secondary" onClick={onClose}>
             Cancel
           </Button>

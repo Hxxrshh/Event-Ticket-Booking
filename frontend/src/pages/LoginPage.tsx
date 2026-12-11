@@ -48,9 +48,9 @@ export function LoginPage() {
         <Button type="submit" loading={busy} className="w-full">
           Sign in
         </Button>
-        <p className="text-center text-sm text-slate-400">
+        <p className="text-center text-ink-soft">
           New here?{' '}
-          <Link to="/register" className="font-medium text-fuchsia-300 hover:text-fuchsia-200">
+          <Link to="/register" className="font-semibold text-ink underline decoration-marigold decoration-2 underline-offset-4 hover:decoration-ink">
             Create an account
           </Link>
         </p>

@@ -30,13 +30,13 @@ describe('App routing', () => {
   it('keeps logged-in users away from the login page', async () => {
     renderWithProviders(<App />, { user: regularUser, route: '/login' });
 
-    expect(await screen.findByRole('heading', { name: /discover upcoming events/i })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: /what's on/i })).toBeInTheDocument();
   });
 
   it('hides the admin console from regular users', async () => {
     renderWithProviders(<App />, { user: regularUser, route: '/admin' });
 
-    expect(await screen.findByRole('heading', { name: /discover upcoming events/i })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: /what's on/i })).toBeInTheDocument();
     expect(screen.queryByRole('link', { name: /admin/i })).not.toBeInTheDocument();
   });
 
@@ -66,7 +66,7 @@ describe('App routing', () => {
 
   it('returns to login when the session expires', async () => {
     renderWithProviders(<App />, { user: regularUser, route: '/' });
-    await screen.findByRole('heading', { name: /discover upcoming events/i });
+    await screen.findByRole('heading', { name: /what's on/i });
 
     clearSession();
     window.dispatchEvent(new Event(SESSION_EXPIRED_EVENT));

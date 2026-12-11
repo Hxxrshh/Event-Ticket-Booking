@@ -38,14 +38,14 @@ export function BookingDialog({ event, onClose, onConfirm }: BookingDialogProps)
   return (
     <Modal title={`Book ${event.name}`} onClose={onClose}>
       <form onSubmit={submit} className="space-y-5">
-        <div className="rounded-2xl bg-white/5 p-4 text-sm text-slate-300">
+        <div className="rounded-md border-l-4 border-marigold bg-paper p-4">
           <div>{formatDateTime(event.startsAt)}</div>
-          <div className="text-slate-400">{event.venue}</div>
+          <div className="text-ink-soft">{event.venue}</div>
         </div>
 
         <div className="flex items-center justify-between gap-4">
-          <span className="text-sm text-slate-300">
-            Tickets <span className="text-slate-500">(max {max})</span>
+          <span className="font-semibold">
+            Tickets <span className="font-normal text-ink-soft">(up to {max})</span>
           </span>
           <div className="flex items-center gap-2">
             <button
@@ -53,7 +53,7 @@ export function BookingDialog({ event, onClose, onConfirm }: BookingDialogProps)
               aria-label="Remove a ticket"
               disabled={tickets <= 1}
               onClick={() => setTickets((t) => clamp(t - 1))}
-              className="rounded-xl bg-white/10 p-2 text-white transition hover:bg-white/15 disabled:opacity-40"
+              className="grid size-11 place-items-center rounded-md text-ink ring-1 ring-inset ring-ink/25 transition-colors hover:ring-ink disabled:opacity-35"
             >
               <Minus className="size-4" aria-hidden />
             </button>
@@ -64,32 +64,32 @@ export function BookingDialog({ event, onClose, onConfirm }: BookingDialogProps)
               max={max}
               value={tickets}
               onChange={(e) => setTickets(clamp(Number(e.target.value)))}
-              className="w-16 rounded-xl border border-white/10 bg-slate-950 py-2 text-center text-lg font-semibold text-white outline-none focus:border-fuchsia-400"
+              className="h-11 w-16 rounded-md border border-ink/25 text-center font-display text-xl font-bold outline-none focus:border-ink focus:ring-2 focus:ring-marigold/60"
             />
             <button
               type="button"
               aria-label="Add a ticket"
               disabled={tickets >= max}
               onClick={() => setTickets((t) => clamp(t + 1))}
-              className="rounded-xl bg-white/10 p-2 text-white transition hover:bg-white/15 disabled:opacity-40"
+              className="grid size-11 place-items-center rounded-md text-ink ring-1 ring-inset ring-ink/25 transition-colors hover:ring-ink disabled:opacity-35"
             >
               <Plus className="size-4" aria-hidden />
             </button>
           </div>
         </div>
 
-        <div className="flex items-baseline justify-between border-t border-white/10 pt-4">
-          <span className="text-sm text-slate-400">
+        <div className="flex items-baseline justify-between border-t-2 border-dashed border-line pt-4">
+          <span className="text-ink-soft">
             {tickets} × {formatPrice(event.price)}
           </span>
-          <span data-testid="booking-total" className="text-2xl font-bold text-white">
+          <span data-testid="booking-total" className="font-display text-3xl font-bold">
             {formatPrice(event.price * tickets)}
           </span>
         </div>
 
         <ErrorMessage message={error} />
 
-        <div className="flex justify-end gap-3">
+        <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
           <Button type="button" variant="secondary" onClick={onClose}>
             Cancel
           </Button>

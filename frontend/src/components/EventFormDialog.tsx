@@ -120,7 +120,7 @@ export function EventFormDialog({ event, onClose, onSubmit }: EventFormDialogPro
         <div className="sm:col-span-2">
           <ErrorMessage message={error} />
         </div>
-        <div className="flex justify-end gap-3 sm:col-span-2">
+        <div className="flex flex-col-reverse gap-3 sm:col-span-2 sm:flex-row sm:justify-end">
           <Button type="button" variant="secondary" onClick={onClose}>
             Cancel
           </Button>

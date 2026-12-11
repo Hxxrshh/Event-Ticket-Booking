@@ -1,95 +1,45 @@
 
- RUN  v5.1.2 ./frontend
+ RUN  v5.1.2 .
       Coverage enabled with v8
 
- ✓ src/lib/format.test.ts > formatPrice > formats amounts as rupees with grouping 5ms
- ✓ src/lib/format.test.ts > formatPrice > shows zero as Free 1ms
- ✓ src/lib/format.test.ts > datetime-local conversion > round-trips an ISO instant through the input value format 1ms
- ✓ src/lib/eventRules.test.ts > event rules > detects a sold-out event 5ms
- ✓ src/lib/eventRules.test.ts > event rules > treats the exact start time as started 1ms
- ✓ src/lib/eventRules.test.ts > event rules > explains why an event cannot be booked, preferring "started" 1ms
- ✓ src/lib/eventRules.test.ts > event rules > allows cancelling only confirmed bookings for events that have not started 1ms
- ✓ src/api/client.test.ts > ApiClient > sends JSON with the bearer token and parses the response 14ms
- ✓ src/api/client.test.ts > ApiClient > omits the Authorization header when there is no token 1ms
- ✓ src/api/client.test.ts > ApiClient > turns error responses into ApiError with the server message 2ms
- ✓ src/api/client.test.ts > ApiClient > calls onUnauthorized for 401 responses 4ms
- ✓ src/api/client.test.ts > ApiClient > resolves undefined for 204 No Content 1ms
- ✓ src/api/client.test.ts > ApiClient > reports network failures as a friendly ApiError 1ms
- ✓ src/api/client.test.ts > toQueryString > skips empty values and encodes the rest 1ms
- ✓ src/api/client.test.ts > toQueryString > returns an empty string when nothing is set 0ms
- ✓ src/components/BookingDialog.test.tsx > BookingDialog > starts at one ticket and shows the total 60ms
- ✓ src/components/EventCard.test.tsx > EventCard > shows the key event details 146ms
- ✓ src/components/EventCard.test.tsx > EventCard > calls onBook when Book is clicked 67ms
- ✓ src/components/EventCard.test.tsx > EventCard > disables booking for a sold-out event 13ms
- ✓ src/components/EventCard.test.tsx > EventCard > disables booking for an event that has started 12ms
- ✓ src/pages/MyBookingsPage.test.tsx > MyBookingsPage > lists the bookings with their status 102ms
- ✓ src/components/EventCard.test.tsx > EventCard > renders admin actions when provided 20ms
- ✓ src/components/BookingDialog.test.tsx > BookingDialog > cannot go below one or above the seats available 170ms
- ✓ src/pages/MyBookingsPage.test.tsx > MyBookingsPage > offers Cancel only on bookings that can still be cancelled 116ms
- ✓ src/components/BookingDialog.test.tsx > BookingDialog > confirms with the chosen number of tickets 105ms
- ✓ src/components/BookingDialog.test.tsx > BookingDialog > shows the server error and stays open when booking fails 64ms
- ✓ src/pages/EventsPage.test.tsx > EventsPage > greets the user and lists upcoming events 193ms
- ✓ src/pages/AdminPage.test.tsx > AdminPage > lists every event, including past ones 198ms
- ✓ src/pages/MyBookingsPage.test.tsx > MyBookingsPage > cancels a booking after confirmation and shows the new status 132ms
- ✓ src/pages/MyBookingsPage.test.tsx > MyBookingsPage > shows an empty state when there are no bookings 13ms
- ✓ src/App.test.tsx > App routing > sends anonymous visitors to the login page 193ms
- ✓ src/App.test.tsx > App routing > keeps logged-in users away from the login page 35ms
- ✓ src/App.test.tsx > App routing > hides the admin console from regular users 32ms
- ✓ src/App.test.tsx > App routing > shows the admin console and nav link to admins 23ms
- ✓ src/components/BookingDialog.test.tsx > BookingDialog > closes on Cancel 48ms
- ✓ src/App.test.tsx > App routing > navigates between pages from the navbar 84ms
- ✓ src/App.test.tsx > App routing > logs out from the navbar 76ms
- ✓ src/App.test.tsx > App routing > returns to login when the session expires 43ms
- ✓ src/pages/LoginPage.test.tsx > LoginPage > logs in, stores the session and goes to the events page 603ms
- ✓ src/pages/EventsPage.test.tsx > EventsPage > searches with the entered filters 412ms
- ✓ src/pages/RegisterPage.test.tsx > RegisterPage > registers, signs in and goes to the events page 909ms
- ✓ src/pages/EventsPage.test.tsx > EventsPage > clears filters and goes back to the full list 314ms
- ✓ src/pages/LoginPage.test.tsx > LoginPage > shows the error message when login fails 462ms
- ✓ src/pages/EventsPage.test.tsx > EventsPage > books tickets and confirms with a toast 149ms
- ✓ src/pages/EventsPage.test.tsx > EventsPage > shows an empty state when nothing matches 24ms
- ✓ src/pages/AdminPage.test.tsx > AdminPage > creates an event from the form 863ms
- ✓ src/pages/AdminPage.test.tsx > AdminPage > shows server validation errors inside the form 137ms
- ✓ src/pages/AdminPage.test.tsx > AdminPage > sends only the changed fields when editing 338ms
- ✓ src/pages/RegisterPage.test.tsx > RegisterPage > checks that the passwords match before calling the API 761ms
- ✓ src/pages/AdminPage.test.tsx > AdminPage > adds seats 245ms
- ✓ src/pages/AdminPage.test.tsx > AdminPage > deletes an event after confirmation 135ms
- ✓ src/pages/RegisterPage.test.tsx > RegisterPage > shows server errors such as a duplicate email 808ms
 
  Test Files  11 passed (11)
-      Tests  52 passed (52)
-   Start at  23:21:47
-   Duration  6.56s (environment 54%, tests 18%, setup 14%, import 9%, transform 3%, worker 2%)
+      Tests  51 passed (51)
+   Start at  23:38:10
+   Duration  7.37s (environment 60%, tests 16%, setup 15%, import 8%, worker 1%)
 
  % Coverage report from v8
 -------------------|---------|----------|---------|---------|-------------------
 File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
 -------------------|---------|----------|---------|---------|-------------------
-All files          |   90.43 |       85 |   85.96 |   91.54 |                   
+All files          |   89.79 |    82.96 |   85.63 |   91.53 |                   
  src/api           |   64.15 |    74.07 |   31.81 |    61.7 |                   
   client.ts        |   94.28 |    95.23 |   77.77 |   96.55 | 36                
   endpoints.ts     |       0 |        0 |       0 |       0 | 5-35              
  src/auth          |   95.34 |    91.66 |     100 |   97.22 |                   
   AuthContext.tsx  |   95.45 |       75 |     100 |     100 | 50                
   session.ts       |    87.5 |      100 |     100 |    87.5 | 14                
- src/components    |    93.1 |     90.1 |    91.3 |      95 |                   
+ src/components    |   92.56 |    89.41 |   91.42 |   95.12 |                   
   ...atsDialog.tsx |   84.61 |        0 |     100 |   83.33 | 27-28             
   ...ingDialog.tsx |      85 |       50 |    62.5 |   88.23 | 55-66             
+  EventCard.tsx    |      90 |     87.5 |     100 |     100 | 19                
   ...ormDialog.tsx |   94.87 |    94.11 |     100 |   93.93 | 70-71             
-  Toast.tsx        |   82.35 |       60 |      70 |     100 | 35-40             
-  ui.tsx           |     100 |       95 |     100 |     100 | 97                
- src/lib           |   97.91 |    78.94 |   95.23 |   97.22 |                   
+  Toast.tsx        |   82.35 |    66.66 |      70 |     100 | 36                
+  ui.tsx           |     100 |       95 |     100 |     100 | 95                
+ src/lib           |      96 |    78.94 |   90.47 |   97.36 |                   
+  format.ts        |   95.65 |      100 |    87.5 |     100 |                   
   useResource.ts   |   93.75 |       50 |   88.88 |    92.3 | 23                
- src/pages         |   93.75 |    83.09 |   95.34 |   96.52 |                   
-  AdminPage.tsx    |   91.66 |    81.81 |     100 |   96.96 | 60                
-  EventsPage.tsx   |   88.88 |       90 |   85.71 |   93.75 | 66                
+ src/pages         |   92.64 |    79.06 |   95.55 |   95.86 |                   
+  AdminPage.tsx    |   88.37 |    74.28 |     100 |   94.73 | 25,71             
+  EventsPage.tsx   |   88.88 |       90 |   85.71 |   93.75 | 69                
   LoginPage.tsx    |     100 |       75 |     100 |     100 | 27                
-  ...kingsPage.tsx |   88.88 |    80.95 |   88.88 |   90.47 | 34,113            
+  ...kingsPage.tsx |   88.88 |    78.26 |   88.88 |   90.47 | 35,116            
   RegisterPage.tsx |     100 |       75 |     100 |     100 | 31                
 -------------------|---------|----------|---------|---------|-------------------
 
 =============================== Coverage summary ===============================
-Statements   : 90.43% ( 378/418 )
-Branches     : 85% ( 187/220 )
-Functions    : 85.96% ( 147/171 )
-Lines        : 91.54% ( 325/355 )
+Statements   : 89.79% ( 387/431 )
+Branches     : 82.96% ( 190/229 )
+Functions    : 85.63% ( 149/174 )
+Lines        : 91.53% ( 335/366 )
 ================================================================================

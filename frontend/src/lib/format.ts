@@ -12,17 +12,24 @@ const dateFormat = new Intl.DateTimeFormat('en-IN', {
   month: 'short',
   year: 'numeric',
 });
+const shortDateFormat = new Intl.DateTimeFormat('en-IN', { weekday: 'short', day: 'numeric', month: 'short' });
 const timeFormat = new Intl.DateTimeFormat('en-IN', { hour: 'numeric', minute: '2-digit' });
 const monthFormat = new Intl.DateTimeFormat('en-IN', { month: 'short' });
+const weekdayFormat = new Intl.DateTimeFormat('en-IN', { weekday: 'short' });
 
 export const formatDate = (iso: string) => dateFormat.format(new Date(iso));
 export const formatTime = (iso: string) => timeFormat.format(new Date(iso));
-export const formatDateTime = (iso: string) => `${formatDate(iso)} · ${formatTime(iso)}`;
+/** e.g. "Thu, 17 Dec, 7:30 pm" */
+export const formatDateTime = (iso: string) => `${shortDateFormat.format(new Date(iso))}, ${formatTime(iso)}`;
 
-/** Parts used by the calendar-style date badge on event cards. */
+/** Parts printed on a ticket stub: weekday, day number and month. */
 export const dateBadge = (iso: string) => {
   const date = new Date(iso);
-  return { day: String(date.getDate()), month: monthFormat.format(date).toUpperCase() };
+  return {
+    weekday: weekdayFormat.format(date),
+    day: String(date.getDate()),
+    month: monthFormat.format(date),
+  };
 };
 
 const pad = (n: number) => String(n).padStart(2, '0');

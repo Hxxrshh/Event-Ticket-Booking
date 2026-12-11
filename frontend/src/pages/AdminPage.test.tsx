@@ -15,7 +15,7 @@ vi.mock('../api/endpoints', () => ({
 
 const event = makeEvent({ id: 'e1', name: 'Rock Night', seatsAvailable: 5 });
 
-const cardFor = async (name: string) => (await screen.findByRole('heading', { name })).closest('article')!;
+const cardFor = async (name: string) => (await screen.findByText(name)).closest('tr')!;
 
 describe('AdminPage', () => {
   beforeEach(() => {
@@ -25,7 +25,7 @@ describe('AdminPage', () => {
   it('lists every event, including past ones', async () => {
     renderWithProviders(<AdminPage />, { user: adminUser });
 
-    expect(await screen.findByRole('heading', { name: 'Rock Night' })).toBeInTheDocument();
+    expect(await screen.findByText('Rock Night')).toBeInTheDocument();
     expect(api.events.search).toHaveBeenCalledWith({ includePast: 'true' });
   });
 

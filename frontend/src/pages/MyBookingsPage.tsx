@@ -1,10 +1,11 @@
-import { CalendarDays, MapPin, Ticket } from 'lucide-react';
+import { Clock, MapPin, Ticket } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { ApiError } from '../api/client';
 import { api } from '../api/endpoints';
 import type { Booking } from '../api/types';
-import { CategoryBadge } from '../components/CategoryBadge';
+import { CategoryBadge, categoryStyles } from '../components/CategoryBadge';
+import { TicketShell } from '../components/TicketShell';
 import { useToast } from '../components/Toast';
 import { Button, ConfirmDialog, EmptyState, ErrorMessage, Spinner } from '../components/ui';
 import { canCancelBooking, hasStarted } from '../lib/eventRules';
@@ -12,9 +13,9 @@ import { formatDateTime, formatPrice } from '../lib/format';
 import { useResource } from '../lib/useResource';
 
 function statusOf(booking: Booking): { label: string; className: string } {
-  if (booking.status === 'cancelled') return { label: 'Cancelled', className: 'bg-rose-500/15 text-rose-200 ring-rose-400/30' };
-  if (hasStarted(booking.event)) return { label: 'Completed', className: 'bg-slate-500/20 text-slate-300 ring-slate-400/30' };
-  return { label: 'Confirmed', className: 'bg-emerald-500/15 text-emerald-200 ring-emerald-400/30' };
+  if (booking.status === 'cancelled') return { label: 'Cancelled', className: 'text-stop ring-stop' };
+  if (hasStarted(booking.event)) return { label: 'Attended', className: 'text-ink-soft ring-ink-soft' };
+  return { label: 'Confirmed', className: 'text-go ring-go' };
 }
 
 export function MyBookingsPage() {
@@ -29,7 +30,7 @@ export function MyBookingsPage() {
     try {
       const updated = await api.bookings.cancel(toCancel.id);
       setBookings((all) => all?.map((b) => (b.id === updated.id ? { ...b, ...updated } : b)) ?? null);
-      notify(`Cancelled ${toCancel.tickets} ticket(s) for ${toCancel.event.name}`);
+      notify(`Cancelled ${toCancel.tickets} ticket(s) for ${toCancel.event.name}. The seats are released.`);
     } catch (err) {
       notify(err instanceof ApiError ? err.message : 'Cancellation failed', 'error');
     } finally {
@@ -39,60 +40,62 @@ export function MyBookingsPage() {
   }
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
-      <h1 className="text-3xl font-bold tracking-tight text-white">My Bookings</h1>
-      <p className="mt-1 text-slate-400">Every ticket you've booked, newest first.</p>
+    <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-14">
+      <h1 className="text-5xl font-extrabold leading-none tracking-tight sm:text-6xl">My bookings</h1>
+      <p className="mt-4 text-lg text-ink-soft">Your tickets, newest first. You can cancel any time before doors open.</p>
 
-      <div className="mt-8 space-y-4">
+      <div className="mt-8 space-y-5">
         <ErrorMessage message={error} />
         {!bookings && !error && <Spinner label="Loading your bookings" />}
         {bookings?.length === 0 && (
-          <EmptyState icon={<Ticket className="size-6" />} title="No bookings yet">
-            Find something you love on the{' '}
-            <Link className="text-fuchsia-300 hover:underline" to="/">
-              events page
-            </Link>
-            .
+          <EmptyState icon={<Ticket className="size-7" />} title="No bookings yet">
+            Pick something from{' '}
+            <Link className="font-semibold text-ink underline decoration-marigold decoration-2 underline-offset-4" to="/">
+              what's on
+            </Link>{' '}
+            and your tickets will appear here.
           </EmptyState>
         )}
         {bookings?.map((booking) => {
           const status = statusOf(booking);
           return (
-            <article
+            <TicketShell
               key={booking.id}
-              className="flex flex-col gap-4 rounded-3xl border border-white/10 bg-white/[0.04] p-5 sm:flex-row sm:items-center"
-            >
-              <div className="flex-1 space-y-2">
-                <div className="flex flex-wrap items-center gap-2">
-                  <CategoryBadge category={booking.event.category} />
-                  <span className={`rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset ${status.className}`}>
+              edge={categoryStyles[booking.event.category].bar}
+              muted={booking.status === 'cancelled'}
+              stub={
+                <>
+                  <span className={`self-start rounded px-2 py-0.5 text-sm font-bold ring-2 ring-inset ${status.className}`}>
                     {status.label}
                   </span>
-                </div>
-                <h2 className="text-lg font-semibold text-white">{booking.event.name}</h2>
-                <div className="flex flex-wrap gap-x-5 gap-y-1 text-sm text-slate-400">
-                  <span className="inline-flex items-center gap-1.5">
-                    <CalendarDays className="size-4" aria-hidden /> {formatDateTime(booking.event.startsAt)}
-                  </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <MapPin className="size-4" aria-hidden /> {booking.event.venue}
-                  </span>
-                </div>
-              </div>
-              <div className="flex items-center justify-between gap-6 sm:flex-col sm:items-end sm:justify-center">
-                <div className="text-right">
-                  <div className="text-xl font-bold text-white">{formatPrice(booking.totalPrice)}</div>
-                  <div className="text-xs text-slate-500">
-                    {booking.tickets} × {formatPrice(booking.unitPrice)}
+                  <div>
+                    <div className="font-display text-2xl font-bold">{formatPrice(booking.totalPrice)}</div>
+                    <div className="text-sm text-ink-soft">
+                      {booking.tickets} × {formatPrice(booking.unitPrice)}
+                    </div>
                   </div>
-                </div>
-                {canCancelBooking(booking) && (
-                  <Button variant="secondary" onClick={() => setToCancel(booking)}>
-                    Cancel booking
-                  </Button>
-                )}
-              </div>
-            </article>
+                  {canCancelBooking(booking) && (
+                    <Button variant="secondary" className="mt-auto w-full" onClick={() => setToCancel(booking)}>
+                      Cancel booking
+                    </Button>
+                  )}
+                </>
+              }
+            >
+              <CategoryBadge category={booking.event.category} />
+              <h2 className="mt-1.5 text-2xl font-bold leading-tight tracking-tight">{booking.event.name}</h2>
+              <ul className="mt-3 space-y-1 text-[0.95rem] text-ink-soft">
+                <li className="flex items-center gap-2">
+                  <Clock className="size-4 shrink-0" aria-hidden /> {formatDateTime(booking.event.startsAt)}
+                </li>
+                <li className="flex items-center gap-2">
+                  <MapPin className="size-4 shrink-0" aria-hidden /> {booking.event.venue}
+                </li>
+              </ul>
+              <p className="mt-3 text-sm text-ink-soft">
+                {booking.tickets} {booking.tickets === 1 ? 'ticket' : 'tickets'}, booked {formatDateTime(booking.bookedAt)}
+              </p>
+            </TicketShell>
           );
         })}
       </div>
@@ -102,8 +105,8 @@ export function MyBookingsPage() {
           title="Cancel this booking?"
           message={
             <>
-              Your {toCancel.tickets} ticket(s) for <strong className="text-white">{toCancel.event.name}</strong> will be
-              released. This cannot be undone.
+              Your {toCancel.tickets} ticket(s) for <strong className="text-ink">{toCancel.event.name}</strong> will be
+              released for others to book. This can't be undone.
             </>
           }
           confirmLabel="Yes, cancel"
