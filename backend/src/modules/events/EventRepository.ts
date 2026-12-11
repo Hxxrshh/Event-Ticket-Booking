@@ -25,6 +25,12 @@ export interface EventRepository {
   listUpcoming(now: Date): Event[];
   search(criteria: EventSearchCriteria): Event[];
   update(id: string, changes: EventChanges): Event;
+  /**
+   * Atomically adds `delta` (may be negative) to the seat count.
+   * Returns the updated event, or undefined if the event does not exist or
+   * the result would be negative (in which case nothing changes).
+   */
+  adjustSeats(id: string, delta: number): Event | undefined;
   delete(id: string): boolean;
 }
 
@@ -160,6 +166,18 @@ export class SqliteEventRepository implements EventRepository {
         id,
       );
     return next;
+  }
+
+  adjustSeats(id: string, delta: number): Event | undefined {
+    // The guard lives in the WHERE clause, so check and write happen in a single
+    // statement and concurrent bookings cannot oversell.
+    const result = this.db.connection
+      .prepare(
+        `UPDATE events SET seats_available = seats_available + ?, updated_at = ?
+         WHERE id = ? AND seats_available + ? >= 0`,
+      )
+      .run(delta, new Date().toISOString(), id, delta);
+    return Number(result.changes) > 0 ? this.findById(id) : undefined;
   }
 
   delete(id: string): boolean {

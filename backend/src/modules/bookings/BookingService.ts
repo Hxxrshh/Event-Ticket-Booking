@@ -35,9 +35,10 @@ export class BookingService {
         throw new BusinessRuleError(`Only ${event.seatsAvailable} seats available`);
       }
 
-      const updatedEvent = this.events.update(event.id, {
-        seatsAvailable: event.seatsAvailable - tickets,
-      });
+      const updatedEvent = this.events.adjustSeats(event.id, -tickets);
+      // Defence in depth: the guarded UPDATE refuses to oversell even if the
+      // checks above were somehow raced.
+      if (!updatedEvent) throw new BusinessRuleError('Not enough seats available');
       const booking = this.bookings.create({
         userId,
         eventId: event.id,
@@ -64,13 +65,11 @@ export class BookingService {
       if (booking.status === 'cancelled') {
         throw new ConflictError('This booking is already cancelled');
       }
-      const event = this.events.findById(booking.eventId);
-      if (!event) throw new NotFoundError('Event not found');
+      // Bookings cascade-delete with their event, so the event always exists here.
+      const event = this.events.findById(booking.eventId) as Event;
       this.assertNotStarted(event, 'the booking can no longer be cancelled');
 
-      const updatedEvent = this.events.update(event.id, {
-        seatsAvailable: event.seatsAvailable + booking.tickets,
-      });
+      const updatedEvent = this.events.adjustSeats(event.id, booking.tickets) as Event;
       const cancelled = this.bookings.markCancelled(booking.id, this.clock.now().toISOString());
       return { ...cancelled, event: summariseEvent(updatedEvent) };
     });
