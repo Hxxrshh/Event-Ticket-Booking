@@ -1,0 +1,142 @@
+
+ RUN  v5.1.2 ./backend
+      Coverage enabled with v8
+
+ ✓ tests/eventRepository.test.ts > SqliteEventRepository.adjustSeats > adds and removes seats atomically 8ms
+ ✓ tests/eventRepository.test.ts > SqliteEventRepository.adjustSeats > refuses to go below zero and leaves the count untouched 2ms
+ ✓ tests/eventRepository.test.ts > SqliteEventRepository.adjustSeats > returns undefined for an unknown event 1ms
+GET /api/health 200 1.193 ms - 15
+ ✓ tests/infrastructure.test.ts > loadConfig > applies sensible development defaults 6ms
+ ✓ tests/infrastructure.test.ts > loadConfig > reads values from the environment 1ms
+ ✓ tests/infrastructure.test.ts > loadConfig > refuses to start in production without a JWT secret 2ms
+ ✓ tests/infrastructure.test.ts > AppDatabase > persists data to a file and does not re-run migrations on reopen 22ms
+ ✓ tests/infrastructure.test.ts > AppDatabase > rolls back a transaction when the work throws 2ms
+ ✓ tests/infrastructure.test.ts > errorHandler > hides unexpected errors behind a generic 500 43ms
+ ✓ tests/infrastructure.test.ts > SystemClock > returns the current time 0ms
+ ✓ tests/infrastructure.test.ts > request logging > can be enabled without affecting responses 22ms
+ ✓ tests/app.test.ts > application shell > reports health on GET /api/health 55ms
+ ✓ tests/app.test.ts > application shell > returns a JSON 404 for unknown routes 8ms
+ ✓ tests/app.test.ts > application shell > rejects malformed JSON bodies with a 400 31ms
+ ✓ tests/seed.test.ts > seedDemoData > creates the admin and upcoming demo events once 126ms
+ ✓ tests/seed.test.ts > seedDemoData > can seed only the admin 6ms
+ ✓ tests/seed.test.ts > adminFromEnv > returns credentials only when email and password are both set 2ms
+ ✓ tests/bookings.test.ts > POST /api/events/:id/book > books tickets, stores a full booking record and decreases seats 146ms
+ ✓ tests/bookings.test.ts > POST /api/events/:id/book > keeps the price at the time of booking when the event price later changes 55ms
+ ✓ tests/auth.test.ts > POST /api/auth/register > creates a user and returns a token without exposing the password 117ms
+ ✓ tests/auth.test.ts > POST /api/auth/register > normalises the email to lower case 18ms
+ ✓ tests/auth.test.ts > POST /api/auth/register > never lets a client register itself as admin 11ms
+ ✓ tests/auth.test.ts > POST /api/auth/register > rejects a duplicate email (case-insensitive) with 409 18ms
+ ✓ tests/auth.test.ts > POST /api/auth/register > rejects missing name with 400 9ms
+ ✓ tests/auth.test.ts > POST /api/auth/register > rejects invalid email with 400 8ms
+ ✓ tests/auth.test.ts > POST /api/auth/register > rejects short password with 400 7ms
+ ✓ tests/auth.test.ts > POST /api/auth/register > rejects empty body with 400 6ms
+ ✓ tests/auth.test.ts > POST /api/auth/login > returns a signed token that identifies the user and role 16ms
+ ✓ tests/events.test.ts > authentication on event routes > rejects requests without a token with 401 121ms
+ ✓ tests/events.test.ts > authentication on event routes > rejects a malformed Authorization header with 401 28ms
+ ✓ tests/events.test.ts > authentication on event routes > rejects an invalid token with 401 27ms
+ ✓ tests/events.test.ts > authentication on event routes > rejects a token whose user no longer exists with 401 25ms
+ ✓ tests/search.test.ts > GET /api/events/search > requires authentication 152ms
+ ✓ tests/search.test.ts > GET /api/events/search > returns every upcoming event when no filter is given 52ms
+ ✓ tests/bookings.test.ts > POST /api/events/:id/book > allows booking exactly the remaining seats, then reports sold out 40ms
+ ✓ tests/bookings.test.ts > POST /api/events/:id/book > rejects more tickets than available with a clear error and leaves seats unchanged 34ms
+ ✓ tests/events.test.ts > POST /api/events > lets an admin create an event 25ms
+ ✓ tests/events.test.ts > POST /api/events > forbids regular users (403) 20ms
+ ✓ tests/events.test.ts > POST /api/events > rejects a duplicate event code, ignoring case, with 409 30ms
+ ✓ tests/events.test.ts > POST /api/events > rejects unknown category with 400 20ms
+ ✓ tests/events.test.ts > POST /api/events > rejects negative price with 400 18ms
+ ✓ tests/auth.test.ts > POST /api/auth/login > rejects a wrong password with 401 16ms
+ ✓ tests/auth.test.ts > POST /api/auth/login > gives the same 401 for an unknown email (no account enumeration) 13ms
+ ✓ tests/auth.test.ts > POST /api/auth/login > rejects a missing password with 400 12ms
+ ✓ tests/auth.test.ts > AuthService.ensureAdmin > creates an admin who can log in, and is idempotent 16ms
+ ✓ tests/auth.test.ts > AuthService.ensureAdmin > promotes an existing user to admin 12ms
+ ✓ tests/auth.test.ts > TokenService > rejects a token signed with another secret 3ms
+ ✓ tests/search.test.ts > GET /api/events/search > matches name as a case-insensitive substring 44ms
+ ✓ tests/search.test.ts > GET /api/events/search > matches venue as a case-insensitive substring 40ms
+ ✓ tests/search.test.ts > GET /api/events/search > filters by category 36ms
+ ✓ tests/bookings.test.ts > POST /api/events/:id/book > rejects a zero ticket count with 400 and leaves seats unchanged 31ms
+ ✓ tests/bookings.test.ts > POST /api/events/:id/book > rejects a negative ticket count with 400 and leaves seats unchanged 35ms
+ ✓ tests/bookings.test.ts > POST /api/events/:id/book > rejects a fractional ticket count with 400 and leaves seats unchanged 35ms
+ ✓ tests/events.test.ts > POST /api/events > rejects more than two decimals with 400 20ms
+ ✓ tests/events.test.ts > POST /api/events > rejects negative seats with 400 22ms
+ ✓ tests/events.test.ts > POST /api/events > rejects fractional seats with 400 19ms
+ ✓ tests/events.test.ts > POST /api/events > rejects invalid date with 400 19ms
+ ✓ tests/events.test.ts > POST /api/events > rejects date in the past with 400 18ms
+ ✓ tests/search.test.ts > GET /api/events/search > filters by an inclusive date range 38ms
+ ✓ tests/search.test.ts > GET /api/events/search > treats date-only bounds as whole days (UTC) 35ms
+ ✓ tests/search.test.ts > GET /api/events/search > filters by an inclusive price range 38ms
+ ✓ tests/bookings.test.ts > POST /api/events/:id/book > rejects a a string ticket count with 400 and leaves seats unchanged 31ms
+ ✓ tests/bookings.test.ts > POST /api/events/:id/book > rejects a missing ticket count with 400 and leaves seats unchanged 34ms
+ ✓ tests/bookings.test.ts > POST /api/events/:id/book > rejects booking an event that has already started 34ms
+ ✓ tests/bookings.test.ts > POST /api/events/:id/book > returns 404 for an unknown event 30ms
+ ✓ tests/events.test.ts > POST /api/events > rejects blank name with 400 24ms
+ ✓ tests/events.test.ts > POST /api/events > rejects missing code with 400 23ms
+ ✓ tests/events.test.ts > GET /api/events > lists only upcoming events, soonest first 32ms
+ ✓ tests/events.test.ts > GET /api/events/:id > returns a single event 23ms
+ ✓ tests/search.test.ts > GET /api/events/search > combines filters with AND 32ms
+ ✓ tests/search.test.ts > GET /api/events/search > treats LIKE wildcards in the text as literal characters 42ms
+ ✓ tests/search.test.ts > GET /api/events/search > excludes past events unless includePast=true 39ms
+ ✓ tests/bookings.test.ts > POST /api/events/:id/book > requires authentication 28ms
+ ✓ tests/bookings.test.ts > POST /api/events/:id/add-seats > lets an admin add seats 31ms
+ ✓ tests/bookings.test.ts > POST /api/events/:id/add-seats > re-opens a sold-out event 34ms
+ ✓ tests/events.test.ts > GET /api/events/:id > returns 404 for an unknown id 19ms
+ ✓ tests/events.test.ts > PUT /api/events/:id > lets an admin update details 24ms
+ ✓ tests/events.test.ts > PUT /api/events/:id > allows keeping the same code 25ms
+ ✓ tests/events.test.ts > PUT /api/events/:id > rejects taking another event's code with 409 28ms
+ ✓ tests/search.test.ts > GET /api/events/search > rejects unknown category with 400 36ms
+ ✓ tests/search.test.ts > GET /api/events/search > rejects non-numeric price with 400 36ms
+ ✓ tests/search.test.ts > GET /api/events/search > rejects min price above max price with 400 36ms
+ ✓ tests/bookings.test.ts > POST /api/events/:id/add-seats > forbids regular users (403) 29ms
+ ✓ tests/bookings.test.ts > POST /api/events/:id/add-seats > rejects invalid payload {"seats":0} with 400 34ms
+ ✓ tests/bookings.test.ts > POST /api/events/:id/add-seats > rejects invalid payload {"seats":-3} with 400 29ms
+ ✓ tests/bookings.test.ts > POST /api/events/:id/add-seats > rejects invalid payload {"seats":1.5} with 400 31ms
+ ✓ tests/events.test.ts > PUT /api/events/:id > rejects an empty update with 400 26ms
+ ✓ tests/events.test.ts > PUT /api/events/:id > forbids regular users (403) 24ms
+ ✓ tests/events.test.ts > PUT /api/events/:id > returns 404 for an unknown id 21ms
+ ✓ tests/events.test.ts > DELETE /api/events/:id > lets an admin delete an event 28ms
+ ✓ tests/events.test.ts > DELETE /api/events/:id > forbids regular users (403) 26ms
+ ✓ tests/search.test.ts > GET /api/events/search > rejects invalid date with 400 35ms
+ ✓ tests/search.test.ts > GET /api/events/search > rejects from after to with 400 42ms
+ ✓ tests/events.test.ts > DELETE /api/events/:id > returns 404 for an unknown id 21ms
+ ✓ tests/bookings.test.ts > POST /api/events/:id/add-seats > rejects invalid payload {} with 400 32ms
+ ✓ tests/bookings.test.ts > POST /api/events/:id/add-seats > returns 404 for an unknown event 26ms
+ ✓ tests/bookings.test.ts > GET /api/bookings/me > returns only the caller's bookings, newest first, with event details 44ms
+ ✓ tests/bookings.test.ts > GET /api/bookings/me > requires authentication 21ms
+ ✓ tests/bookings.test.ts > POST /api/bookings/:id/cancel > cancels the booking and returns its tickets to the event 34ms
+ ✓ tests/bookings.test.ts > POST /api/bookings/:id/cancel > cannot be cancelled twice 31ms
+ ✓ tests/bookings.test.ts > POST /api/bookings/:id/cancel > forbids cancelling someone else's booking, even for an admin 33ms
+ ✓ tests/bookings.test.ts > POST /api/bookings/:id/cancel > cannot cancel once the event has started 27ms
+ ✓ tests/bookings.test.ts > POST /api/bookings/:id/cancel > returns 404 for an unknown booking 21ms
+ ✓ tests/bookings.test.ts > deleting an event > also removes its bookings 31ms
+
+ Test Files  8 passed (8)
+      Tests  104 passed (104)
+   Start at  23:21:42
+   Duration  2.51s (import 60%, tests 33%, transform 5%, worker 2%)
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   98.15 |    94.63 |     100 |   99.71 |                   
+ ...ttp/middleware |   97.05 |    95.23 |     100 |     100 |                   
+  authenticate.ts  |   94.11 |    91.66 |     100 |     100 | 52                
+ src/modules/auth  |   97.61 |     92.3 |     100 |   97.61 |                   
+  TokenService.ts  |   88.88 |       80 |     100 |   88.88 | 34                
+ ...dules/bookings |   96.92 |       90 |     100 |     100 |                   
+  ...Repository.ts |   93.33 |       75 |     100 |     100 | 110               
+  ...ingService.ts |   97.05 |    93.75 |     100 |     100 | 41                
+ ...modules/events |   98.46 |    96.15 |     100 |     100 |                   
+  ...Repository.ts |   97.72 |    92.85 |     100 |     100 | 148               
+  EventService.ts  |   96.96 |    96.15 |     100 |     100 | 54                
+ src/modules/users |   93.75 |    83.33 |     100 |     100 |                   
+  ...Repository.ts |   93.33 |    83.33 |     100 |     100 | 65                
+ src/seed          |     100 |    91.66 |     100 |     100 |                   
+  seedDemoData.ts  |     100 |    83.33 |     100 |     100 | 39                
+-------------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 98.15% ( 373/380 )
+Branches     : 94.63% ( 141/149 )
+Functions    : 100% ( 111/111 )
+Lines        : 99.71% ( 356/357 )
+================================================================================
