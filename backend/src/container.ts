@@ -1,8 +1,11 @@
 import type { AppConfig } from './config/config.js';
 import type { AppDatabase } from './db/AppDatabase.js';
+import { authenticate } from './http/middleware/authenticate.js';
 import { AuthService } from './modules/auth/AuthService.js';
 import { BcryptPasswordHasher } from './modules/auth/PasswordHasher.js';
 import { JwtTokenService } from './modules/auth/TokenService.js';
+import { SqliteEventRepository } from './modules/events/EventRepository.js';
+import { EventService } from './modules/events/EventService.js';
 import { SqliteUserRepository } from './modules/users/UserRepository.js';
 import type { Clock } from './shared/Clock.js';
 
@@ -19,11 +22,27 @@ export interface ContainerDeps {
  */
 export function buildContainer({ db, config, clock }: ContainerDeps) {
   const userRepository = new SqliteUserRepository(db);
+  const eventRepository = new SqliteEventRepository(db);
+
   const passwordHasher = new BcryptPasswordHasher(config.bcryptRounds);
   const tokenService = new JwtTokenService(config.jwtSecret, config.jwtExpiresIn);
-  const authService = new AuthService(userRepository, passwordHasher, tokenService);
 
-  return { db, config, clock, userRepository, tokenService, authService };
+  const authService = new AuthService(userRepository, passwordHasher, tokenService);
+  const eventService = new EventService(eventRepository, clock);
+
+  const requireAuth = authenticate(tokenService, userRepository);
+
+  return {
+    db,
+    config,
+    clock,
+    userRepository,
+    eventRepository,
+    tokenService,
+    authService,
+    eventService,
+    requireAuth,
+  };
 }
 
 export type Container = ReturnType<typeof buildContainer>;

@@ -5,6 +5,7 @@ import morgan from 'morgan';
 import { buildContainer, type Container, type ContainerDeps } from './container.js';
 import { errorHandler, notFoundHandler } from './http/middleware/errorHandler.js';
 import { authRoutes } from './modules/auth/authRoutes.js';
+import { eventRoutes } from './modules/events/eventRoutes.js';
 
 /**
  * Builds the Express application from its dependencies. It does not listen
@@ -26,6 +27,7 @@ export function createApp(deps: ContainerDeps): { app: Express; container: Conta
     res.json({ status: 'ok' });
   });
   app.use('/api/auth', authRoutes(container.authService));
+  app.use('/api/events', eventRoutes(container.eventService, container.requireAuth));
 
   app.use(notFoundHandler);
   app.use(errorHandler);
