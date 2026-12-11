@@ -43,4 +43,24 @@ export const migrations: Migration[] = [
       CREATE INDEX idx_events_starts_at ON events (starts_at);
     `,
   },
+  {
+    // unit_price_cents snapshots the ticket price at booking time, so later
+    // price changes never alter what a customer paid.
+    id: '003_create_bookings',
+    sql: `
+      CREATE TABLE bookings (
+        id                TEXT PRIMARY KEY,
+        user_id           TEXT NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+        event_id          TEXT NOT NULL REFERENCES events (id) ON DELETE CASCADE,
+        tickets           INTEGER NOT NULL CHECK (tickets >= 1),
+        unit_price_cents  INTEGER NOT NULL CHECK (unit_price_cents >= 0),
+        total_price_cents INTEGER NOT NULL CHECK (total_price_cents >= 0),
+        status            TEXT NOT NULL CHECK (status IN ('confirmed', 'cancelled')),
+        booked_at         TEXT NOT NULL,
+        cancelled_at      TEXT
+      );
+      CREATE INDEX idx_bookings_user ON bookings (user_id, booked_at);
+      CREATE INDEX idx_bookings_event ON bookings (event_id);
+    `,
+  },
 ];

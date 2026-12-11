@@ -2,13 +2,14 @@ import { mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { migrations } from './migrations.js';
+import type { UnitOfWork } from './UnitOfWork.js';
 
 /**
  * Thin wrapper around a SQLite connection (Node's built-in `node:sqlite`).
  * It owns the connection life-cycle, applies schema migrations and
  * offers a transaction helper to the repositories.
  */
-export class AppDatabase {
+export class AppDatabase implements UnitOfWork {
   readonly connection: DatabaseSync;
 
   constructor(path: string) {

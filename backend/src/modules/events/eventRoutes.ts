@@ -2,7 +2,12 @@ import { Router, type RequestHandler } from 'express';
 import { requireRole } from '../../http/middleware/authenticate.js';
 import { toEventDto } from './Event.js';
 import type { EventService } from './EventService.js';
-import { createEventSchema, searchEventsSchema, updateEventSchema } from './eventSchemas.js';
+import {
+  addSeatsSchema,
+  createEventSchema,
+  searchEventsSchema,
+  updateEventSchema,
+} from './eventSchemas.js';
 
 /** HTTP adapter for the event catalogue. All routes require a logged-in user. */
 export function eventRoutes(events: EventService, authenticate: RequestHandler): Router {
@@ -32,6 +37,11 @@ export function eventRoutes(events: EventService, authenticate: RequestHandler):
   router.put('/:id', adminOnly, (req, res) => {
     const event = events.update(req.params.id, updateEventSchema.parse(req.body));
     res.json(toEventDto(event));
+  });
+
+  router.post('/:id/add-seats', adminOnly, (req, res) => {
+    const { seats } = addSeatsSchema.parse(req.body);
+    res.json(toEventDto(events.addSeats(req.params.id as string, seats)));
   });
 
   router.delete('/:id', adminOnly, (req, res) => {

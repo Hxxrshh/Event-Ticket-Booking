@@ -96,6 +96,16 @@ export const searchEventsSchema = z
     error: '"from" must be on or before "to"',
   });
 
+const SEATS_MESSAGE = 'Seats must be a whole number of at least 1';
+
+export const addSeatsSchema = z.object({
+  seats: z
+    .number({ error: SEATS_MESSAGE })
+    .int(SEATS_MESSAGE)
+    .min(1, SEATS_MESSAGE)
+    .max(1_000_000, 'Cannot add more than 1,000,000 seats at once'),
+});
+
 export type SearchEventsQuery = z.infer<typeof searchEventsSchema>;
 export type CreateEventInput = z.infer<typeof createEventSchema>;
 export type UpdateEventInput = z.infer<typeof updateEventSchema>;

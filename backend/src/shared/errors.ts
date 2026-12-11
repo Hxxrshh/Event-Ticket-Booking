@@ -40,3 +40,9 @@ export class ConflictError extends AppError {
   readonly status = 409;
   readonly code = 'CONFLICT';
 }
+
+/** A well-formed request that breaks a business rule (sold out, event already started, ...). */
+export class BusinessRuleError extends AppError {
+  readonly status = 422;
+  readonly code = 'BUSINESS_RULE_VIOLATION';
+}

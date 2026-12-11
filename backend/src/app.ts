@@ -5,6 +5,7 @@ import morgan from 'morgan';
 import { buildContainer, type Container, type ContainerDeps } from './container.js';
 import { errorHandler, notFoundHandler } from './http/middleware/errorHandler.js';
 import { authRoutes } from './modules/auth/authRoutes.js';
+import { bookingRoutes } from './modules/bookings/bookingRoutes.js';
 import { eventRoutes } from './modules/events/eventRoutes.js';
 
 /**
@@ -27,6 +28,7 @@ export function createApp(deps: ContainerDeps): { app: Express; container: Conta
     res.json({ status: 'ok' });
   });
   app.use('/api/auth', authRoutes(container.authService));
+  app.use('/api', bookingRoutes(container.bookingService, container.requireAuth));
   app.use('/api/events', eventRoutes(container.eventService, container.requireAuth));
 
   app.use(notFoundHandler);

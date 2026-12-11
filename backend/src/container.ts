@@ -2,6 +2,8 @@ import type { AppConfig } from './config/config.js';
 import type { AppDatabase } from './db/AppDatabase.js';
 import { authenticate } from './http/middleware/authenticate.js';
 import { AuthService } from './modules/auth/AuthService.js';
+import { SqliteBookingRepository } from './modules/bookings/BookingRepository.js';
+import { BookingService } from './modules/bookings/BookingService.js';
 import { BcryptPasswordHasher } from './modules/auth/PasswordHasher.js';
 import { JwtTokenService } from './modules/auth/TokenService.js';
 import { SqliteEventRepository } from './modules/events/EventRepository.js';
@@ -23,12 +25,14 @@ export interface ContainerDeps {
 export function buildContainer({ db, config, clock }: ContainerDeps) {
   const userRepository = new SqliteUserRepository(db);
   const eventRepository = new SqliteEventRepository(db);
+  const bookingRepository = new SqliteBookingRepository(db);
 
   const passwordHasher = new BcryptPasswordHasher(config.bcryptRounds);
   const tokenService = new JwtTokenService(config.jwtSecret, config.jwtExpiresIn);
 
   const authService = new AuthService(userRepository, passwordHasher, tokenService);
   const eventService = new EventService(eventRepository, clock);
+  const bookingService = new BookingService(db, eventRepository, bookingRepository, clock);
 
   const requireAuth = authenticate(tokenService, userRepository);
 
@@ -41,6 +45,7 @@ export function buildContainer({ db, config, clock }: ContainerDeps) {
     tokenService,
     authService,
     eventService,
+    bookingService,
     requireAuth,
   };
 }
