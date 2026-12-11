@@ -5,8 +5,9 @@ node_modules/
 dist/
 build/
 
-# Coverage & test reports
+# Coverage & test reports (the committed summary lives in docs/)
 coverage/
+reports/
 
 # Local databases
 *.db

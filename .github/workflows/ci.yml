@@ -1,0 +1,105 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  NODE_VERSION: '26'
+
+jobs:
+  backend:
+    name: Backend · lint, typecheck, test
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - name: Test with coverage (thresholds enforced)
+        run: npm run test:report
+        env:
+          NODE_ENV: test
+      - run: npm run build
+      - name: Upload test & coverage reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-reports
+          path: |
+            backend/reports
+            backend/coverage
+
+  frontend:
+    name: Frontend · lint, typecheck, test, build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run test:report
+      - run: npm run build
+      - name: Upload test & coverage reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-reports
+          path: |
+            frontend/reports
+            frontend/coverage
+
+  docker:
+    name: Docker · build images & smoke-test the stack
+    runs-on: ubuntu-latest
+    needs: [backend, frontend]
+    env:
+      JWT_SECRET: ci-only-secret-${{ github.run_id }}
+      ADMIN_PASSWORD: Admin@12345
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and start the stack
+        run: docker compose up --build --detach --wait --wait-timeout 120
+      - name: Smoke test through nginx
+        run: |
+          set -euo pipefail
+          curl -fsS http://localhost:8080/healthz
+          curl -fsS http://localhost:8080/api/health
+          TOKEN=$(curl -fsS -X POST http://localhost:8080/api/auth/login \
+            -H 'Content-Type: application/json' \
+            -d '{"email":"admin@tickets.local","password":"Admin@12345"}' | jq -r .token)
+          COUNT=$(curl -fsS http://localhost:8080/api/events -H "Authorization: Bearer $TOKEN" | jq length)
+          echo "Seeded events: $COUNT"
+          test "$COUNT" -gt 0
+          curl -fsS http://localhost:8080/ | grep -q '<div id="root">'
+      - name: Show logs on failure
+        if: failure()
+        run: docker compose logs
+      - name: Tear down
+        if: always()
+        run: docker compose down -v

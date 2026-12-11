@@ -1,0 +1,12 @@
+node_modules
+dist
+coverage
+reports
+data
+*.db*
+.env
+.env.*
+!.env.example
+tests
+Dockerfile
+.dockerignore
