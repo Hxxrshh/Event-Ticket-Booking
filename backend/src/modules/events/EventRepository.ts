@@ -5,12 +5,25 @@ import type { Event, EventCategory } from './Event.js';
 export type NewEvent = Omit<Event, 'id' | 'createdAt' | 'updatedAt'>;
 export type EventChanges = Partial<NewEvent>;
 
+/** Storage-level search criteria; every field is optional and they combine with AND. */
+export interface EventSearchCriteria {
+  nameContains?: string;
+  venueContains?: string;
+  category?: EventCategory;
+  startsFrom?: string;
+  startsTo?: string;
+  startsAfter?: string;
+  minPriceCents?: number;
+  maxPriceCents?: number;
+}
+
 /** Persistence port for events. */
 export interface EventRepository {
   create(event: NewEvent): Event;
   findById(id: string): Event | undefined;
   findByCode(code: string): Event | undefined;
   listUpcoming(now: Date): Event[];
+  search(criteria: EventSearchCriteria): Event[];
   update(id: string, changes: EventChanges): Event;
   delete(id: string): boolean;
 }
@@ -28,6 +41,15 @@ type EventRow = {
   created_at: string;
   updated_at: string;
 };
+
+/**
+ * Builds a "contains" LIKE pattern, escaping user-typed % and _ so they
+ * match literally instead of acting as wildcards.
+ */
+function likePattern(text: string | undefined): string | undefined {
+  if (text === undefined) return undefined;
+  return `%${text.replace(/[\\%_]/g, (ch) => `\\${ch}`)}%`;
+}
 
 export function toEvent(row: EventRow): Event {
   return {
@@ -87,6 +109,31 @@ export class SqliteEventRepository implements EventRepository {
     return this.db.connection
       .prepare('SELECT * FROM events WHERE starts_at > ? ORDER BY starts_at ASC, name ASC')
       .all(now.toISOString())
+      .map((row) => toEvent(row as EventRow));
+  }
+
+  search(criteria: EventSearchCriteria): Event[] {
+    const clauses: string[] = [];
+    const params: (string | number)[] = [];
+    const add = (clause: string, value: string | number | undefined) => {
+      if (value === undefined) return;
+      clauses.push(clause);
+      params.push(value);
+    };
+
+    add("name LIKE ? ESCAPE '\\'", likePattern(criteria.nameContains));
+    add("venue LIKE ? ESCAPE '\\'", likePattern(criteria.venueContains));
+    add('category = ?', criteria.category);
+    add('starts_at >= ?', criteria.startsFrom);
+    add('starts_at <= ?', criteria.startsTo);
+    add('starts_at > ?', criteria.startsAfter);
+    add('price_cents >= ?', criteria.minPriceCents);
+    add('price_cents <= ?', criteria.maxPriceCents);
+
+    const where = clauses.length > 0 ? `WHERE ${clauses.join(' AND ')}` : '';
+    return this.db.connection
+      .prepare(`SELECT * FROM events ${where} ORDER BY starts_at ASC, name ASC`)
+      .all(...params)
       .map((row) => toEvent(row as EventRow));
   }
 

@@ -44,5 +44,58 @@ export const updateEventSchema = z
     error: 'Provide at least one field to update',
   });
 
+const DATE_ONLY = /^\d{4}-\d{2}-\d{2}$/;
+
+/**
+ * A date range bound. A bare date (YYYY-MM-DD) means the whole UTC day:
+ * `from` snaps to 00:00:00.000Z and `to` snaps to 23:59:59.999Z.
+ */
+const rangeBound = (edge: 'start' | 'end') =>
+  z
+    .string()
+    .trim()
+    .transform((value, ctx) => {
+      const candidate = DATE_ONLY.test(value)
+        ? `${value}T${edge === 'start' ? '00:00:00.000' : '23:59:59.999'}Z`
+        : value;
+      const parsed = isoDateTime.safeParse(candidate);
+      if (!parsed.success) {
+        ctx.addIssue({ code: 'custom', message: `"${value}" is not a valid date or ISO date-time` });
+        return z.NEVER;
+      }
+      return parsed.data;
+    });
+
+const optionalText = z.string().trim().min(1).max(150).optional();
+const priceBound = z.coerce
+  .number({ error: 'Price bounds must be numbers' })
+  .min(0, 'Price bounds cannot be negative')
+  .optional();
+
+/** Query-string filters for GET /api/events/search. All filters are optional and AND-ed. */
+export const searchEventsSchema = z
+  .object({
+    name: optionalText,
+    venue: optionalText,
+    category: z
+      .enum(EVENT_CATEGORIES, { error: `Category must be one of: ${EVENT_CATEGORIES.join(', ')}` })
+      .optional(),
+    from: rangeBound('start').optional(),
+    to: rangeBound('end').optional(),
+    minPrice: priceBound,
+    maxPrice: priceBound,
+    includePast: z
+      .enum(['true', 'false'])
+      .optional()
+      .transform((value) => value === 'true'),
+  })
+  .refine((q) => q.minPrice === undefined || q.maxPrice === undefined || q.minPrice <= q.maxPrice, {
+    error: 'minPrice cannot be greater than maxPrice',
+  })
+  .refine((q) => !q.from || !q.to || q.from <= q.to, {
+    error: '"from" must be on or before "to"',
+  });
+
+export type SearchEventsQuery = z.infer<typeof searchEventsSchema>;
 export type CreateEventInput = z.infer<typeof createEventSchema>;
 export type UpdateEventInput = z.infer<typeof updateEventSchema>;

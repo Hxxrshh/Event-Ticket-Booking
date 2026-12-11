@@ -2,7 +2,7 @@ import type { Clock } from '../../shared/Clock.js';
 import { ConflictError, NotFoundError, ValidationError } from '../../shared/errors.js';
 import { toCents, type Event } from './Event.js';
 import type { EventChanges, EventRepository } from './EventRepository.js';
-import type { CreateEventInput, UpdateEventInput } from './eventSchemas.js';
+import type { CreateEventInput, SearchEventsQuery, UpdateEventInput } from './eventSchemas.js';
 
 /** Event catalogue use cases and the rules that protect it. */
 export class EventService {
@@ -28,6 +28,19 @@ export class EventService {
 
   listUpcoming(): Event[] {
     return this.events.listUpcoming(this.clock.now());
+  }
+
+  search(query: SearchEventsQuery): Event[] {
+    return this.events.search({
+      nameContains: query.name,
+      venueContains: query.venue,
+      category: query.category,
+      startsFrom: query.from,
+      startsTo: query.to,
+      startsAfter: query.includePast ? undefined : this.clock.now().toISOString(),
+      minPriceCents: query.minPrice === undefined ? undefined : toCents(query.minPrice),
+      maxPriceCents: query.maxPrice === undefined ? undefined : toCents(query.maxPrice),
+    });
   }
 
   getById(id: string): Event {

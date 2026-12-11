@@ -2,7 +2,7 @@ import { Router, type RequestHandler } from 'express';
 import { requireRole } from '../../http/middleware/authenticate.js';
 import { toEventDto } from './Event.js';
 import type { EventService } from './EventService.js';
-import { createEventSchema, updateEventSchema } from './eventSchemas.js';
+import { createEventSchema, searchEventsSchema, updateEventSchema } from './eventSchemas.js';
 
 /** HTTP adapter for the event catalogue. All routes require a logged-in user. */
 export function eventRoutes(events: EventService, authenticate: RequestHandler): Router {
@@ -13,6 +13,11 @@ export function eventRoutes(events: EventService, authenticate: RequestHandler):
 
   router.get('/', (_req, res) => {
     res.json(events.listUpcoming().map(toEventDto));
+  });
+
+  // Registered before '/:id' so "search" is not captured as an id.
+  router.get('/search', (req, res) => {
+    res.json(events.search(searchEventsSchema.parse(req.query)).map(toEventDto));
   });
 
   router.get('/:id', (req, res) => {
