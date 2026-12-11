@@ -6,6 +6,8 @@ export interface AppConfig {
   jwtExpiresIn: string;
   corsOrigins: string[];
   logRequests: boolean;
+  /** bcrypt cost factor; each +1 doubles hashing time. */
+  bcryptRounds: number;
 }
 
 const DEV_ONLY_SECRET = 'dev-only-insecure-secret';
@@ -27,5 +29,6 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
       .map((origin) => origin.trim())
       .filter(Boolean),
     logRequests: env.NODE_ENV !== 'test',
+    bcryptRounds: Number(env.BCRYPT_ROUNDS ?? 10),
   };
 }

@@ -4,6 +4,7 @@ import helmet from 'helmet';
 import morgan from 'morgan';
 import { buildContainer, type Container, type ContainerDeps } from './container.js';
 import { errorHandler, notFoundHandler } from './http/middleware/errorHandler.js';
+import { authRoutes } from './modules/auth/authRoutes.js';
 
 /**
  * Builds the Express application from its dependencies. It does not listen
@@ -24,6 +25,7 @@ export function createApp(deps: ContainerDeps): { app: Express; container: Conta
   app.get('/api/health', (_req, res) => {
     res.json({ status: 'ok' });
   });
+  app.use('/api/auth', authRoutes(container.authService));
 
   app.use(notFoundHandler);
   app.use(errorHandler);
