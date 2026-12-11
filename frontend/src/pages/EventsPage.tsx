@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { api } from '../api/endpoints';
 import type { EventSearchFilters, TicketEvent } from '../api/types';
 import { useAuth } from '../auth/AuthContext';
+import { Masthead } from '../components/Backdrop';
 import { BookingDialog } from '../components/BookingDialog';
 import { EventCard } from '../components/EventCard';
 import { EventFilters, hasActiveFilters } from '../components/EventFilters';
@@ -20,7 +21,11 @@ export function EventsPage() {
   const [booking, setBooking] = useState<TicketEvent | null>(null);
 
   const searching = filters !== null && hasActiveFilters(filters);
-  const { data: events, error, reload } = useResource(
+  const {
+    data: events,
+    error,
+    reload,
+  } = useResource(
     () => (searching ? api.events.search(filters) : api.events.list()),
     JSON.stringify(filters),
   );
@@ -28,7 +33,9 @@ export function EventsPage() {
   async function confirmBooking(tickets: number) {
     if (!booking) return;
     const result = await api.bookings.book(booking.id, tickets);
-    notify(`Booked ${result.tickets} ticket(s) for ${result.event.name}. Total ${formatPrice(result.totalPrice)}`);
+    notify(
+      `Booked ${result.tickets} ticket(s) for ${result.event.name}. Total ${formatPrice(result.totalPrice)}`,
+    );
     setBooking(null);
     reload();
   }
@@ -37,17 +44,21 @@ export function EventsPage() {
   const leadId = events?.find((event) => bookingBlockReason(event) === null)?.id;
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
-      <header className="mb-8 flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
-        <h1 className="text-7xl font-extrabold leading-[0.85] tracking-tight sm:text-9xl">What's on</h1>
-        <p className="max-w-sm text-lg text-ink-soft sm:pb-2">
-          Hi {user?.name.split(' ')[0]}. Find a night out by name, type, venue, date or budget, then book your seats.
-        </p>
-      </header>
+    <>
+      <Masthead className="py-10 sm:py-14">
+        <header className="mb-8 flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
+          <h1 className="text-7xl font-extrabold leading-[0.85] tracking-tight sm:text-9xl">
+            What's on
+          </h1>
+          <p className="max-w-sm text-lg font-semibold sm:pb-2">
+            Hi {user?.name.split(' ')[0]}. Find a night out by name, type, venue, date or budget,
+            then book your seats.
+          </p>
+        </header>
+        <EventFilters onSearch={(f) => setFilters({ ...f })} onReset={() => setFilters(null)} />
+      </Masthead>
 
-      <EventFilters onSearch={(f) => setFilters({ ...f })} onReset={() => setFilters(null)} />
-
-      <section className="mt-10" aria-label="Events">
+      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6" aria-label="Events">
         <ErrorMessage message={error} />
         {events === null && !error && <Spinner label="Loading events" />}
         {events?.length === 0 && (
@@ -70,7 +81,12 @@ export function EventsPage() {
                 </h2>
                 <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                   {group.events.map((event) => (
-                    <EventCard key={event.id} event={event} lead={event.id === leadId} onBook={setBooking} />
+                    <EventCard
+                      key={event.id}
+                      event={event}
+                      lead={event.id === leadId}
+                      onBook={setBooking}
+                    />
                   ))}
                 </div>
               </div>
@@ -79,7 +95,13 @@ export function EventsPage() {
         )}
       </section>
 
-      {booking && <BookingDialog event={booking} onClose={() => setBooking(null)} onConfirm={confirmBooking} />}
-    </div>
+      {booking && (
+        <BookingDialog
+          event={booking}
+          onClose={() => setBooking(null)}
+          onConfirm={confirmBooking}
+        />
+      )}
+    </>
   );
 }

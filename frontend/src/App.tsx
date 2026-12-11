@@ -1,5 +1,6 @@
 import { Navigate, Route, Routes } from 'react-router';
 import { GuestOnly, RequireAdmin, RequireAuth } from './auth/guards';
+import { Backdrop } from './components/Backdrop';
 import { Navbar } from './components/Navbar';
 import { AdminPage } from './pages/AdminPage';
 import { EventsPage } from './pages/EventsPage';
@@ -9,7 +10,8 @@ import { RegisterPage } from './pages/RegisterPage';
 
 export function App() {
   return (
-    <div className="min-h-screen">
+    <div className="relative isolate min-h-screen">
+      <Backdrop />
       <Navbar />
       <main>
         <Routes>

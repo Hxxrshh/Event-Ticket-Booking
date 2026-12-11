@@ -22,7 +22,7 @@ export function Navbar() {
   const navigate = useNavigate();
 
   return (
-    <header className="border-b-2 border-ink bg-paper">
+    <header className="border-b-2 border-ink bg-paper/75 backdrop-blur-sm">
       <nav className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-8 gap-y-1 px-4 pt-3 sm:px-6 sm:pt-0">
         <Link to="/" className="flex min-h-11 items-center gap-2 sm:min-h-16">
           <LogoMark />
