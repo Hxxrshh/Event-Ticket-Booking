@@ -1,50 +1,47 @@
 import type { ReactNode } from 'react';
-import { categoryStyles } from '../components/CategoryBadge';
-import { TicketShell } from '../components/TicketShell';
+import type { EventCategory } from '../api/types';
+import { PosterArt } from '../components/PosterArt';
 
-/** A sample of what you get: one ticket, printed the way bookings appear in the app. */
-function SampleTicket() {
+/** Three posters pinned to the wall, as a taste of what's on. */
+const wall: { seed: string; category: EventCategory; name: string; date: string; className: string }[] = [
+  { seed: 'NEON-NIGHTS', category: 'concert', name: 'Neon Nights Live', date: '17 Dec', className: 'left-0 top-8 w-[33%] -rotate-3' },
+  { seed: 'DERBY-FINAL', category: 'sports', name: 'City Derby Final', date: '20 Dec', className: 'left-[67%] top-10 w-[33%] rotate-3' },
+  { seed: 'HAMLET-REV', category: 'theatre', name: 'Hamlet, Reimagined', date: '14 Dec', className: 'left-[33%] top-0 z-10 w-[34%] -rotate-1' },
+];
+
+function PosterWall() {
   return (
-    <TicketShell
-      edge={categoryStyles.concert.bar}
-      className="max-w-lg shadow-[0_18px_40px_-20px_rgba(28,37,65,0.35)]"
-      stub={
-        <>
-          <div className="text-sm text-ink-soft">Admit</div>
-          <div className="font-display text-5xl font-bold leading-none">2</div>
-          <div className="mt-auto font-display text-lg font-semibold">Row F, 11–12</div>
-        </>
-      }
-    >
-      <p className="text-sm font-semibold" style={{ color: categoryStyles.concert.text }}>
-        Concert
-      </p>
-      <p className="mt-1.5 font-display text-2xl font-bold leading-tight">Neon Nights Live</p>
-      <p className="mt-2 text-ink-soft">Skyline Arena, Mumbai</p>
-      <p className="text-ink-soft">Thu 17 Dec, doors 7:30 pm</p>
-    </TicketShell>
+    <div className="relative mt-10 h-[300px] max-w-xl" aria-hidden>
+      {wall.map((poster) => (
+        <div key={poster.seed} className={`absolute overflow-hidden rounded-md bg-card shadow-[4px_4px_0_var(--color-ink)] ring-1 ring-ink ${poster.className}`}>
+          <PosterArt seed={poster.seed} category={poster.category} className="block aspect-[4/3] w-full" />
+          <div className="px-3 py-2">
+            <div className="font-display text-xl font-extrabold leading-none">{poster.name}</div>
+            <div className="mt-0.5 text-sm font-bold text-ink-soft">{poster.date}</div>
+          </div>
+        </div>
+      ))}
+    </div>
   );
 }
 
 /** Two-column layout shared by the login and register screens. */
 export function AuthLayout({ title, subtitle, children }: { title: string; subtitle: string; children: ReactNode }) {
   return (
-    <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-12 sm:px-6 lg:min-h-[calc(100vh-4rem)] lg:grid-cols-[1.1fr_1fr]">
+    <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-12 sm:px-6 lg:min-h-[calc(100vh-4.5rem)] lg:grid-cols-[1.15fr_1fr]">
       <section className="hidden lg:block">
-        <h1 className="max-w-xl text-6xl font-extrabold leading-[1.02] tracking-tight">
-          Concerts, talks, matches and plays. Your seats in a minute.
+        <h1 className="max-w-xl text-8xl font-extrabold leading-[0.88] tracking-tight">
+          Gigs, talks, matches and plays.
         </h1>
         <p className="mt-5 max-w-md text-lg text-ink-soft">
-          See what's on near you, book the seats you want and keep every ticket in one place.
+          See what's on, book the seats you want in a minute, and keep every ticket in one place.
         </p>
-        <div className="mt-10">
-          <SampleTicket />
-        </div>
+        <PosterWall />
       </section>
 
-      <section className="mx-auto w-full max-w-md rounded-xl border border-line bg-card p-8">
-        <h2 className="text-3xl font-bold tracking-tight">{title}</h2>
-        <p className="mt-1 text-ink-soft">{subtitle}</p>
+      <section className="mx-auto w-full max-w-md rounded-xl bg-card p-8 ring-2 ring-ink shadow-[6px_6px_0_var(--color-ink)]">
+        <h2 className="text-5xl font-extrabold leading-none tracking-tight">{title}</h2>
+        <p className="mt-2 text-ink-soft">{subtitle}</p>
         <div className="mt-8">{children}</div>
       </section>
     </div>

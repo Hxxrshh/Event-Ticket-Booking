@@ -8,7 +8,9 @@ import { EventCard } from '../components/EventCard';
 import { EventFilters, hasActiveFilters } from '../components/EventFilters';
 import { useToast } from '../components/Toast';
 import { EmptyState, ErrorMessage, Spinner } from '../components/ui';
+import { bookingBlockReason } from '../lib/eventRules';
 import { formatPrice } from '../lib/format';
+import { groupByWhen } from '../lib/groupByWhen';
 import { useResource } from '../lib/useResource';
 
 export function EventsPage() {
@@ -31,18 +33,21 @@ export function EventsPage() {
     reload();
   }
 
+  // The big poster goes to the first event that can still be booked.
+  const leadId = events?.find((event) => bookingBlockReason(event) === null)?.id;
+
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
-      <header className="mb-8 max-w-2xl">
-        <h1 className="text-5xl font-extrabold leading-none tracking-tight sm:text-7xl">What's on</h1>
-        <p className="mt-4 text-lg text-ink-soft">
-          Hi {user?.name.split(' ')[0]}. Find a night out by name, venue, type, date or budget, then book your seats.
+      <header className="mb-8 flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
+        <h1 className="text-7xl font-extrabold leading-[0.85] tracking-tight sm:text-9xl">What's on</h1>
+        <p className="max-w-sm text-lg text-ink-soft sm:pb-2">
+          Hi {user?.name.split(' ')[0]}. Find a night out by name, type, venue, date or budget, then book your seats.
         </p>
       </header>
 
       <EventFilters onSearch={(f) => setFilters({ ...f })} onReset={() => setFilters(null)} />
 
-      <section className="mt-8" aria-label="Events">
+      <section className="mt-10" aria-label="Events">
         <ErrorMessage message={error} />
         {events === null && !error && <Spinner label="Loading events" />}
         {events?.length === 0 && (
@@ -54,14 +59,22 @@ export function EventsPage() {
         )}
         {events && events.length > 0 && (
           <>
-            <p className="mb-4 font-semibold text-ink-soft">
+            <p className="mb-2 font-bold text-ink-soft">
               {events.length} event{events.length === 1 ? '' : 's'}
             </p>
-            <div className="grid gap-5 lg:grid-cols-2">
-              {events.map((event) => (
-                <EventCard key={event.id} event={event} onBook={setBooking} />
-              ))}
-            </div>
+            {groupByWhen(events).map((group) => (
+              <div key={group.label} className="mb-12">
+                <h2 className="mb-5 flex items-baseline gap-4 text-4xl font-extrabold tracking-tight">
+                  {group.label}
+                  <span className="h-0.5 flex-1 translate-y-[-0.3rem] bg-ink" aria-hidden />
+                </h2>
+                <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                  {group.events.map((event) => (
+                    <EventCard key={event.id} event={event} lead={event.id === leadId} onBook={setBooking} />
+                  ))}
+                </div>
+              </div>
+            ))}
           </>
         )}
       </section>

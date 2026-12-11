@@ -54,7 +54,7 @@ export function RegisterPage() {
         </Button>
         <p className="text-center text-ink-soft">
           Already have an account?{' '}
-          <Link to="/login" className="font-semibold text-ink underline decoration-marigold decoration-2 underline-offset-4 hover:decoration-ink">
+          <Link to="/login" className="font-semibold text-ink underline decoration-accent decoration-2 underline-offset-4 hover:decoration-ink">
             Sign in
           </Link>
         </p>

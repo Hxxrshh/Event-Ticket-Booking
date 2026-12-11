@@ -3,6 +3,7 @@ import { useState, type FormEvent } from 'react';
 import { ApiError } from '../api/client';
 import type { TicketEvent } from '../api/types';
 import { formatDateTime, formatPrice } from '../lib/format';
+import { PosterArt } from './PosterArt';
 import { Button, ErrorMessage, Modal } from './ui';
 
 interface BookingDialogProps {
@@ -13,6 +14,9 @@ interface BookingDialogProps {
 }
 
 const MAX_PER_ORDER = 10;
+
+const stepButton =
+  'grid size-12 place-items-center rounded-full bg-ink text-paper transition-[background-color,transform] hover:bg-accent active:scale-95 disabled:bg-line disabled:text-ink-soft';
 
 /** Lets the user choose how many tickets to book, with a live total. */
 export function BookingDialog({ event, onClose, onConfirm }: BookingDialogProps) {
@@ -38,51 +42,56 @@ export function BookingDialog({ event, onClose, onConfirm }: BookingDialogProps)
   return (
     <Modal title={`Book ${event.name}`} onClose={onClose}>
       <form onSubmit={submit} className="space-y-5">
-        <div className="rounded-md border-l-4 border-marigold bg-paper p-4">
-          <div>{formatDateTime(event.startsAt)}</div>
+        <div className="relative -mx-6 h-24 overflow-hidden">
+          <PosterArt seed={event.code} category={event.category} className="absolute inset-0 size-full" />
+        </div>
+        <div>
+          <div className="font-semibold">{formatDateTime(event.startsAt)}</div>
           <div className="text-ink-soft">{event.venue}</div>
         </div>
 
-        <div className="flex items-center justify-between gap-4">
-          <span className="font-semibold">
-            Tickets <span className="font-normal text-ink-soft">(up to {max})</span>
-          </span>
-          <div className="flex items-center gap-2">
+        <div className="flex items-center justify-between gap-4 rounded-lg bg-paper p-4">
+          <div>
+            <div className="font-bold">Tickets</div>
+            <div className="text-sm text-ink-soft">Up to {max} per booking</div>
+          </div>
+          <div className="flex items-center gap-1">
             <button
               type="button"
               aria-label="Remove a ticket"
               disabled={tickets <= 1}
               onClick={() => setTickets((t) => clamp(t - 1))}
-              className="grid size-11 place-items-center rounded-md text-ink ring-1 ring-inset ring-ink/25 transition-colors hover:ring-ink disabled:opacity-35"
+              className={stepButton}
             >
-              <Minus className="size-4" aria-hidden />
+              <Minus className="size-5" aria-hidden />
             </button>
             <input
               type="number"
+              inputMode="numeric"
               aria-label="Number of tickets"
               min={1}
               max={max}
               value={tickets}
               onChange={(e) => setTickets(clamp(Number(e.target.value)))}
-              className="h-11 w-16 rounded-md border border-ink/25 text-center font-display text-xl font-bold outline-none focus:border-ink focus:ring-2 focus:ring-marigold/60"
+              className="h-12 w-16 bg-transparent text-center font-display text-4xl font-extrabold outline-none focus-visible:rounded-md focus-visible:ring-2 focus-visible:ring-accent/40"
             />
             <button
               type="button"
               aria-label="Add a ticket"
               disabled={tickets >= max}
               onClick={() => setTickets((t) => clamp(t + 1))}
-              className="grid size-11 place-items-center rounded-md text-ink ring-1 ring-inset ring-ink/25 transition-colors hover:ring-ink disabled:opacity-35"
+              className={stepButton}
             >
-              <Plus className="size-4" aria-hidden />
+              <Plus className="size-5" aria-hidden />
             </button>
           </div>
         </div>
 
-        <div className="flex items-baseline justify-between border-t-2 border-dashed border-line pt-4">
+        <div className="flex items-baseline justify-between border-t-2 border-dashed border-line pt-5">
           <span className="text-ink-soft">
             {tickets} × {formatPrice(event.price)}
           </span>
-          <span data-testid="booking-total" className="font-display text-3xl font-bold">
+          <span data-testid="booking-total" className="font-display text-5xl font-extrabold leading-none">
             {formatPrice(event.price * tickets)}
           </span>
         </div>

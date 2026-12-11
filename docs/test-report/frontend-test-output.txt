@@ -3,43 +3,45 @@
       Coverage enabled with v8
 
 
- Test Files  11 passed (11)
-      Tests  51 passed (51)
-   Start at  23:38:10
-   Duration  7.37s (environment 60%, tests 16%, setup 15%, import 8%, worker 1%)
+ Test Files  13 passed (13)
+      Tests  56 passed (56)
+   Start at  23:56:10
+   Duration  8.55s (environment 66%, tests 13%, setup 13%, import 6%, worker 1%, transform 1%)
 
  % Coverage report from v8
 -------------------|---------|----------|---------|---------|-------------------
 File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
 -------------------|---------|----------|---------|---------|-------------------
-All files          |   89.79 |    82.96 |   85.63 |   91.53 |                   
+All files          |   91.03 |    85.55 |   86.43 |   92.51 |                   
  src/api           |   64.15 |    74.07 |   31.81 |    61.7 |                   
   client.ts        |   94.28 |    95.23 |   77.77 |   96.55 | 36                
   endpoints.ts     |       0 |        0 |       0 |       0 | 5-35              
  src/auth          |   95.34 |    91.66 |     100 |   97.22 |                   
   AuthContext.tsx  |   95.45 |       75 |     100 |     100 | 50                
   session.ts       |    87.5 |      100 |     100 |    87.5 | 14                
- src/components    |   92.56 |    89.41 |   91.42 |   95.12 |                   
+ src/components    |   93.19 |    92.03 |   90.69 |   95.15 |                   
   ...atsDialog.tsx |   84.61 |        0 |     100 |   83.33 | 27-28             
-  ...ingDialog.tsx |      85 |       50 |    62.5 |   88.23 | 55-66             
-  EventCard.tsx    |      90 |     87.5 |     100 |     100 | 19                
+  ...ingDialog.tsx |   85.71 |       50 |    62.5 |   88.88 | 63-75             
+  EventCard.tsx    |    90.9 |       96 |     100 |     100 | 22                
+  EventFilters.tsx |      96 |      100 |   93.33 |   95.23 | 89                
   ...ormDialog.tsx |   94.87 |    94.11 |     100 |   93.93 | 70-71             
+  PosterArt.tsx    |   94.73 |      100 |   85.71 |   94.73 | 25                
   Toast.tsx        |   82.35 |    66.66 |      70 |     100 | 36                
   ui.tsx           |     100 |       95 |     100 |     100 | 95                
- src/lib           |      96 |    78.94 |   90.47 |   97.36 |                   
+ src/lib           |   97.53 |    85.71 |    92.3 |   98.43 |                   
   format.ts        |   95.65 |      100 |    87.5 |     100 |                   
   useResource.ts   |   93.75 |       50 |   88.88 |    92.3 | 23                
- src/pages         |   92.64 |    79.06 |   95.55 |   95.86 |                   
-  AdminPage.tsx    |   88.37 |    74.28 |     100 |   94.73 | 25,71             
-  EventsPage.tsx   |   88.88 |       90 |   85.71 |   93.75 | 69                
+ src/pages         |   93.05 |       80 |   95.91 |   96.09 |                   
+  AdminPage.tsx    |   88.37 |    74.28 |     100 |   94.73 | 26,72             
+  EventsPage.tsx   |   90.47 |       90 |   88.88 |   94.44 | 82                
   LoginPage.tsx    |     100 |       75 |     100 |     100 | 27                
-  ...kingsPage.tsx |   88.88 |    78.26 |   88.88 |   90.47 | 35,116            
+  ...kingsPage.tsx |      90 |    81.48 |      90 |   91.66 | 50,150            
   RegisterPage.tsx |     100 |       75 |     100 |     100 | 31                
 -------------------|---------|----------|---------|---------|-------------------
 
 =============================== Coverage summary ===============================
-Statements   : 89.79% ( 387/431 )
-Branches     : 82.96% ( 190/229 )
-Functions    : 85.63% ( 149/174 )
-Lines        : 91.53% ( 335/366 )
+Statements   : 91.03% ( 467/513 )
+Branches     : 85.55% ( 231/270 )
+Functions    : 86.43% ( 172/199 )
+Lines        : 92.51% ( 408/441 )
 ================================================================================

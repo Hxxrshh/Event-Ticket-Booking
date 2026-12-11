@@ -6,7 +6,7 @@ import { useEffect, useId, type ButtonHTMLAttributes, type ReactNode } from 'rea
 type Variant = 'primary' | 'secondary' | 'danger' | 'ghost';
 
 const variants: Record<Variant, string> = {
-  primary: 'bg-marigold text-ink hover:bg-[#ffb21a] active:bg-marigold-deep',
+  primary: 'bg-accent text-white hover:bg-accent-deep',
   secondary: 'bg-card text-ink ring-1 ring-inset ring-ink/25 hover:ring-ink/60',
   danger: 'bg-stop text-white hover:bg-[#a90d26]',
   ghost: 'text-ink-soft hover:text-ink hover:bg-ink/5',
@@ -24,7 +24,7 @@ export function Button({
     <button
       {...props}
       disabled={disabled || loading}
-      className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-4 text-[0.95rem] font-bold transition-colors duration-150
+      className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-4 text-[0.95rem] font-bold transition-[color,background-color,transform] duration-150 active:translate-y-px
         disabled:cursor-not-allowed disabled:bg-line disabled:text-ink-soft disabled:ring-0 ${variants[variant]} ${className}`}
     >
       {loading && <LoaderCircle className="size-4 animate-spin" aria-hidden />}
@@ -35,7 +35,7 @@ export function Button({
 
 export const inputClass =
   'w-full min-h-11 rounded-md border border-ink/25 bg-card px-3.5 py-2 text-[0.95rem] text-ink placeholder:text-ink-soft/70 ' +
-  'outline-none transition-colors focus:border-ink focus:ring-2 focus:ring-marigold/60';
+  'outline-none transition-colors focus:border-ink focus:ring-2 focus:ring-accent/40';
 
 export function Field({ label, children, hint }: { label: string; children: (id: string) => ReactNode; hint?: string }) {
   const id = useId();
@@ -72,7 +72,7 @@ export function EmptyState({ icon, title, children }: { icon: ReactNode; title: 
   return (
     <div className="flex flex-col items-start gap-3 rounded-lg border-2 border-dashed border-line px-6 py-12">
       <div className="text-ink-soft">{icon}</div>
-      <h2 className="text-2xl font-bold">{title}</h2>
+      <h2 className="text-4xl font-extrabold leading-none">{title}</h2>
       {children && <div className="max-w-md text-ink-soft">{children}</div>}
     </div>
   );
@@ -109,7 +109,7 @@ export function Modal({
         }`}
       >
         <div className="mb-5 flex items-start justify-between gap-4">
-          <h2 id={titleId} className="text-2xl font-bold leading-tight">
+          <h2 id={titleId} className="text-[2rem] font-extrabold leading-[0.95] tracking-tight">
             {title}
           </h2>
           <button

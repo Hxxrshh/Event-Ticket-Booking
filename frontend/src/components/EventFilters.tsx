@@ -1,7 +1,7 @@
 import { Search, SlidersHorizontal } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
-import { EVENT_CATEGORIES, type EventSearchFilters } from '../api/types';
-import { categoryStyles } from './CategoryBadge';
+import { EVENT_CATEGORIES, type EventCategory, type EventSearchFilters } from '../api/types';
+import { categoryStyles, InkSwatch } from './CategoryBadge';
 import { Button, inputClass } from './ui';
 
 export const EMPTY_FILTERS: EventSearchFilters = {
@@ -22,9 +22,15 @@ interface EventFiltersProps {
   onReset: () => void;
 }
 
-const smallLabel = 'block text-sm font-semibold text-ink-soft';
+const smallLabel = 'block text-sm font-bold text-ink-soft';
 
-/** Search box plus an expandable row of filters: venue, dates and budget. */
+function chipClass(active: boolean) {
+  return `inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-[0.95rem] font-bold ring-inset transition-colors ${
+    active ? 'bg-ink text-paper ring-2 ring-ink' : 'bg-card text-ink ring-1 ring-ink/20 hover:ring-ink/60'
+  }`;
+}
+
+/** Search box, category chips that apply straight away, and more filters on demand. */
 export function EventFilters({ onSearch, onReset }: EventFiltersProps) {
   const [filters, setFilters] = useState<EventSearchFilters>(EMPTY_FILTERS);
   const [expanded, setExpanded] = useState(false);
@@ -37,32 +43,30 @@ export function EventFilters({ onSearch, onReset }: EventFiltersProps) {
     onSearch(filters);
   }
 
+  function pickCategory(category: EventCategory | '') {
+    const next = { ...filters, category };
+    setFilters(next);
+    onSearch(next);
+  }
+
   function reset() {
     setFilters(EMPTY_FILTERS);
     onReset();
   }
 
   return (
-    <form onSubmit={submit} role="search" className="rounded-lg border border-line bg-card p-3 sm:p-4">
-      <div className="flex flex-col gap-3 md:flex-row">
+    <form onSubmit={submit} role="search">
+      <div className="flex flex-col gap-3 sm:flex-row">
         <div className="relative flex-1">
-          <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-ink-soft" aria-hidden />
+          <Search className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-ink-soft" aria-hidden />
           <input
             aria-label="Search by event name"
             placeholder="Search by event name"
             value={filters.name}
             onChange={set('name')}
-            className={`${inputClass} pl-10`}
+            className={`${inputClass} min-h-13 pl-12 text-base`}
           />
         </div>
-        <select aria-label="Category" value={filters.category} onChange={set('category')} className={`${inputClass} md:w-48`}>
-          <option value="">Any type of event</option>
-          {EVENT_CATEGORIES.map((c) => (
-            <option key={c} value={c}>
-              {categoryStyles[c].label}
-            </option>
-          ))}
-        </select>
         <div className="flex gap-3">
           <Button
             type="button"
@@ -70,18 +74,37 @@ export function EventFilters({ onSearch, onReset }: EventFiltersProps) {
             onClick={() => setExpanded((x) => !x)}
             aria-expanded={expanded}
             aria-label="More filters"
+            className="min-h-13"
           >
             <SlidersHorizontal className="size-4" aria-hidden />
-            <span className="md:hidden lg:inline">More filters</span>
+            <span>More filters</span>
           </Button>
-          <Button type="submit" className="flex-1 md:flex-none md:px-6">
+          <Button type="submit" className="min-h-13 flex-1 sm:flex-none sm:px-7">
             Search
           </Button>
         </div>
       </div>
 
+      <div role="group" aria-label="Category" className="mt-4 flex gap-2 overflow-x-auto pb-1">
+        <button type="button" aria-pressed={filters.category === ''} onClick={() => pickCategory('')} className={chipClass(filters.category === '')}>
+          Everything
+        </button>
+        {EVENT_CATEGORIES.map((c) => (
+          <button
+            key={c}
+            type="button"
+            aria-pressed={filters.category === c}
+            onClick={() => pickCategory(c)}
+            className={`${chipClass(filters.category === c)} shrink-0`}
+          >
+            <InkSwatch category={c} />
+            {categoryStyles[c].label}
+          </button>
+        ))}
+      </div>
+
       {expanded && (
-        <div className="mt-4 grid gap-4 border-t border-line pt-4 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr_1fr_auto] lg:items-end">
+        <div className="mt-4 grid gap-4 rounded-lg bg-card p-4 ring-1 ring-line sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr_1fr_auto] lg:items-end">
           <label className={smallLabel}>
             Venue or city
             <input aria-label="Venue" value={filters.venue} onChange={set('venue')} className={`${inputClass} mt-1`} />

@@ -1,24 +1,33 @@
+@import '@fontsource-variable/big-shoulders-display';
 @import 'tailwindcss';
 
 /*
- * Encore design tokens: a box-office palette.
- * Chalk paper, navy ink, marigold for the main action, and the box office's own
- * signals: green for seats available, red for sold out.
+ * Encore design tokens: a wall of screen-printed gig posters.
+ * Cool newsprint paper and dark ink, with risograph inks for the art.
+ * Riso blue is the single action colour; green and red are the box office's
+ * seats-available and sold-out signals.
  */
 @theme {
-  --font-display: 'Bricolage Grotesque Variable', 'Arial Narrow', sans-serif;
+  --font-display: 'Big Shoulders Display Variable', 'Arial Narrow', sans-serif;
   --font-sans: 'Atkinson Hyperlegible Next Variable', ui-sans-serif, system-ui, sans-serif;
 
-  --color-paper: #f3f4ef;
+  --color-paper: #f0f1f3;
   --color-card: #ffffff;
-  --color-ink: #1c2541;
-  --color-ink-soft: #4a5372;
-  --color-line: #d9dbd2;
-  --color-marigold: #f4a300;
-  --color-marigold-deep: #c77c00;
-  --color-go: #1e7b45;
+  --color-ink: #14182b;
+  --color-ink-soft: #4b5066;
+  --color-line: #d8dbe2;
+  --color-accent: #0078bf;
+  --color-accent-deep: #005e96;
+  --color-go: #0b7a47;
   --color-stop: #c8102e;
-  --color-warn: #8a5a00;
+  --color-warn: #9a5b00;
+
+  /* Risograph inks used by the generated posters */
+  --color-riso-pink: #ff48b0;
+  --color-riso-yellow: #ffe800;
+  --color-riso-green: #00a95c;
+  --color-riso-orange: #ff6c2f;
+  --color-riso-red: #d7263d;
 }
 
 @layer base {
@@ -34,8 +43,9 @@
 
   h1,
   h2,
-  h3 {
-    @apply font-display;
+  h3,
+  .font-display {
+    font-family: var(--font-display);
     font-optical-sizing: auto;
   }
 
@@ -50,12 +60,46 @@
     outline-offset: 2px;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.01ms !important;
-      transition-duration: 0.01ms !important;
-    }
+  /* Number fields use our own − and + controls, not the browser's spinner arrows. */
+  input[type='number'] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+  input[type='number']::-webkit-inner-spin-button,
+  input[type='number']::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+}
+
+/* The one page-load moment: the lead poster's inks are printed onto the paper. */
+@keyframes ink-down {
+  from {
+    opacity: 0;
+    transform: scale(0.82) rotate(-4deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.ink-down {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ink-down 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.ink-down-late {
+  animation-delay: 160ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
   }
 }

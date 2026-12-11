@@ -50,7 +50,7 @@ export function LoginPage() {
         </Button>
         <p className="text-center text-ink-soft">
           New here?{' '}
-          <Link to="/register" className="font-semibold text-ink underline decoration-marigold decoration-2 underline-offset-4 hover:decoration-ink">
+          <Link to="/register" className="font-semibold text-ink underline decoration-accent decoration-2 underline-offset-4 hover:decoration-ink">
             Create an account
           </Link>
         </p>

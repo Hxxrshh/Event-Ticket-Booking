@@ -34,7 +34,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
             className="pointer-events-auto flex items-start gap-3 rounded-md bg-ink px-4 py-3 text-[0.95rem] text-white shadow-lg"
           >
             {toast.kind === 'success' ? (
-              <CircleCheck className="mt-0.5 size-5 shrink-0 text-marigold" aria-hidden />
+              <CircleCheck className="mt-0.5 size-5 shrink-0 text-riso-yellow" aria-hidden />
             ) : (
               <CircleAlert className="mt-0.5 size-5 shrink-0 text-[#ff8a9a]" aria-hidden />
             )}

@@ -36,7 +36,7 @@ describe('EventsPage', () => {
     await screen.findByRole('heading', { name: 'Rock Night' });
 
     await userEvent.type(screen.getByLabelText(/search by event name/i), 'jazz');
-    await userEvent.selectOptions(screen.getByLabelText('Category'), 'concert');
+    await userEvent.click(within(screen.getByRole('group', { name: 'Category' })).getByRole('button', { name: 'Concert' }));
     await userEvent.click(screen.getByRole('button', { name: 'More filters' }));
     await userEvent.type(screen.getByLabelText(/maximum price/i), '500');
     await userEvent.click(screen.getByRole('button', { name: /^search$/i }));

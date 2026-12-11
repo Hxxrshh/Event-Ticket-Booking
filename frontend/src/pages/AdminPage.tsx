@@ -6,6 +6,7 @@ import type { EventInput, TicketEvent } from '../api/types';
 import { AddSeatsDialog } from '../components/AddSeatsDialog';
 import { CategoryBadge } from '../components/CategoryBadge';
 import { EventFormDialog } from '../components/EventFormDialog';
+import { PosterArt } from '../components/PosterArt';
 import { useToast } from '../components/Toast';
 import { Button, ConfirmDialog, EmptyState, ErrorMessage, Spinner } from '../components/ui';
 import { hasStarted } from '../lib/eventRules';
@@ -79,7 +80,7 @@ export function AdminPage() {
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
       <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-5xl font-extrabold leading-none tracking-tight sm:text-6xl">Manage events</h1>
+          <h1 className="text-7xl font-extrabold leading-[0.85] tracking-tight sm:text-8xl">Manage events</h1>
           <p className="mt-4 text-lg text-ink-soft">Every event, past ones included. Add seats to re-open a sold-out show.</p>
         </div>
         <Button onClick={() => setDialog({ kind: 'create' })}>
@@ -112,10 +113,20 @@ export function AdminPage() {
                 return (
                   <tr key={event.id} className={past ? 'text-ink-soft' : ''}>
                     <td className="px-4 py-3 align-top">
-                      <CategoryBadge category={event.category} />
-                      <div className="mt-0.5 font-display text-lg font-bold leading-snug text-ink">{event.name}</div>
-                      <div className="text-sm text-ink-soft">
-                        {event.venue}. Code {event.code}
+                      <div className="flex gap-4">
+                        <PosterArt
+                          seed={event.code}
+                          category={event.category}
+                          faded={past}
+                          className="hidden size-16 shrink-0 rounded-md sm:block"
+                        />
+                        <div>
+                          <CategoryBadge category={event.category} />
+                          <div className="font-display text-2xl font-extrabold leading-none text-ink">{event.name}</div>
+                          <div className="mt-1 text-sm text-ink-soft">
+                            {event.venue}. Code {event.code}
+                          </div>
+                        </div>
                       </div>
                     </td>
                     <td className="whitespace-nowrap px-4 py-3 align-top">
@@ -123,7 +134,7 @@ export function AdminPage() {
                       {past && <div className="text-sm">Already started</div>}
                     </td>
                     <td className="whitespace-nowrap px-4 py-3 text-right align-top font-semibold">{formatPrice(event.price)}</td>
-                    <td className={`px-4 py-3 text-right align-top font-display text-lg font-bold ${seatsTone(event)}`}>
+                    <td className={`px-4 py-3 text-right align-top font-display text-2xl font-extrabold ${seatsTone(event)}`}>
                       {event.seatsAvailable === 0 ? 'Sold out' : event.seatsAvailable}
                     </td>
                     <td className="px-4 py-3 align-top">
