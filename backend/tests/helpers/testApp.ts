@@ -21,9 +21,10 @@ export const testConfig: AppConfig = {
  * Builds a fully wired app on a fresh SQLite database, so every test
  * starts from an empty, isolated state.
  */
-export function buildTestApp() {
+export function buildTestApp(overrides: Partial<AppConfig> = {}) {
   const db = new AppDatabase(':memory:');
   const clock = new FixedClock(TEST_NOW);
-  const { app, container } = createApp({ db, config: testConfig, clock });
+  const config = { ...testConfig, ...overrides };
+  const { app, container } = createApp({ db, config, clock });
   return { app, db, clock, container };
 }
