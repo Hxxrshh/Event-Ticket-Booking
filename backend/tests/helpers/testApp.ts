@@ -13,6 +13,8 @@ export const testConfig: AppConfig = {
   jwtExpiresIn: '1h',
   corsOrigins: ['http://localhost:5173'],
   logRequests: false,
+  // Minimum bcrypt cost keeps the suite fast; production uses 10+.
+  bcryptRounds: 4,
 };
 
 /**
